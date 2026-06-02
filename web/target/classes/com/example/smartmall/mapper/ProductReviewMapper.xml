@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.smartmall.mapper.ProductReviewMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.smartmall.entity.ProductReview">
+            <id property="id" column="id" />
+            <result property="userId" column="user_id" />
+            <result property="productId" column="product_id" />
+            <result property="orderId" column="order_id" />
+            <result property="rating" column="rating" />
+            <result property="content" column="content" />
+            <result property="createdAt" column="created_at" />
+            <result property="updatedAt" column="updated_at" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,user_id,product_id,order_id,rating,content,
+        created_at,updated_at
+    </sql>
+</mapper>

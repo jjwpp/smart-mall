@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="common" />
+        <module name="web" />
+        <module name="web-user" />
+        <module name="model" />
+        <module name="web-admin" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel target="21">
+      <module name="smart-mall-admin-service" target="17" />
+      <module name="smart-mall-ai-service" target="17" />
+      <module name="smart-mall-auth-service" target="17" />
+      <module name="smart-mall-gateway" target="17" />
+      <module name="smart-mall-order-service" target="17" />
+      <module name="smart-mall-product-service" target="17" />
+      <module name="smart-mall-system-service" target="17" />
+      <module name="smart-mall-trade-service" target="17" />
+      <module name="smart-mall-user-service" target="17" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="common" options="-parameters" />
+      <module name="model" options="-parameters" />
+      <module name="smart-mall" options="" />
+      <module name="smart-mall-admin-service" options="-parameters" />
+      <module name="smart-mall-ai-service" options="-parameters" />
+      <module name="smart-mall-auth-service" options="-parameters" />
+      <module name="smart-mall-gateway" options="-parameters" />
+      <module name="smart-mall-order-service" options="-parameters" />
+      <module name="smart-mall-product-service" options="-parameters" />
+      <module name="smart-mall-system-service" options="-parameters" />
+      <module name="smart-mall-trade-service" options="-parameters" />
+      <module name="smart-mall-user-service" options="-parameters" />
+      <module name="web" options="-parameters" />
+      <module name="web-admin" options="-parameters" />
+      <module name="web-user" options="-parameters" />
+    </option>
+  </component>
+</project>

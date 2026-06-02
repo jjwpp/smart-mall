@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/smart-mall.iml" filepath="$PROJECT_DIR$/smart-mall.iml" />
+      <module fileurl="file://$PROJECT_DIR$/smart-mall-admin-service/smart-mall-admin-service.iml" filepath="$PROJECT_DIR$/smart-mall-admin-service/smart-mall-admin-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/smart-mall-ai-service/smart-mall-ai-service.iml" filepath="$PROJECT_DIR$/smart-mall-ai-service/smart-mall-ai-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/smart-mall-auth-service/smart-mall-auth-service.iml" filepath="$PROJECT_DIR$/smart-mall-auth-service/smart-mall-auth-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/smart-mall-gateway/smart-mall-gateway.iml" filepath="$PROJECT_DIR$/smart-mall-gateway/smart-mall-gateway.iml" />
+      <module fileurl="file://$PROJECT_DIR$/smart-mall-order-service/smart-mall-order-service.iml" filepath="$PROJECT_DIR$/smart-mall-order-service/smart-mall-order-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/smart-mall-user-service/smart-mall-user-service.iml" filepath="$PROJECT_DIR$/smart-mall-user-service/smart-mall-user-service.iml" />
+    </modules>
+  </component>
+</project>
