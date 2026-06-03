@@ -1,9 +1,20 @@
 package com.example.smartmall.common.mybatisplus;
 
-import org.apache.ibatis.annotations.Mapper;
-import org.mybatis.spring.annotation.MapperScan;import org.springframework.context.annotation.Configuration;
+import com.baomidou.mybatisplus.annotation.DbType;
+import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
+import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
+import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
-@Configuration // 标记这是一个配置类
-@MapperScan("com.example.smartmall.common.mapper")
+@Configuration
+@MapperScan({"com.example.smartmall.admin.mapper", "com.example.smartmall.user.mapper"})
 public class MybatisPlusConfigureation {
+
+    @Bean
+    public MybatisPlusInterceptor mybatisPlusInterceptor() {
+        MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
+        interceptor.addInnerInterceptor(new PaginationInnerInterceptor(DbType.MYSQL));
+        return interceptor;
+    }
 }

@@ -1,6 +1,7 @@
 com\example\smartmall\admin\mapper\CartItemMapper.class
 com\example\smartmall\admin\service\CartItemService.class
 com\example\smartmall\admin\mapper\ProductCategoryMapper.class
+com\example\smartmall\admin\AdminWebApplication.class
 com\example\smartmall\admin\service\ProductReviewService.class
 com\example\smartmall\admin\service\MallOrderService.class
 com\example\smartmall\admin\service\impl\OrderItemServiceImpl.class
@@ -30,6 +31,7 @@ com\example\smartmall\admin\controller\ProductReviewController.class
 com\example\smartmall\admin\mapper\ProductReviewMapper.class
 com\example\smartmall\admin\service\impl\SysRoleServiceImpl.class
 com\example\smartmall\admin\controller\SysUserRoleController.class
+com\example\smartmall\admin\custom\config\Knife4jConfiguration.class
 com\example\smartmall\admin\service\impl\MallOrderServiceImpl.class
 com\example\smartmall\admin\service\impl\ProductCategoryServiceImpl.class
 com\example\smartmall\admin\mapper\UserAddressMapper.class
