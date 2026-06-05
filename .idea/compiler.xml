@@ -13,16 +13,12 @@
         <module name="web-admin" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel target="21">
-      <module name="smart-mall-admin-service" target="17" />
-      <module name="smart-mall-ai-service" target="17" />
-      <module name="smart-mall-auth-service" target="17" />
-      <module name="smart-mall-gateway" target="17" />
-      <module name="smart-mall-order-service" target="17" />
-      <module name="smart-mall-product-service" target="17" />
-      <module name="smart-mall-system-service" target="17" />
-      <module name="smart-mall-trade-service" target="17" />
-      <module name="smart-mall-user-service" target="17" />
+    <bytecodeTargetLevel target="17">
+      <module name="common" target="17" />
+      <module name="model" target="17" />
+      <module name="web" target="17" />
+      <module name="web-admin" target="17" />
+      <module name="web-user" target="17" />
     </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">

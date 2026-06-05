@@ -25,7 +25,7 @@ public class Knife4jConfiguration {
     public GroupedOpenApi loginAPI() {
         return GroupedOpenApi.builder()
                 .group("1-登录认证")
-                .pathsToMatch("/api/auth/**")
+                .pathsToMatch("/admin/**")
                 .build();
     }
 

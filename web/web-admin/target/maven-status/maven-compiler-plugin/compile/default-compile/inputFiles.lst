@@ -1,4 +1,7 @@
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\AdminWebApplication.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\controller\AuthController.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\controller\FileUploadController.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\controller\login\LoginController.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\controller\MallOrderController.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\controller\PaymentRecordController.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\controller\ProductCategoryController.java
@@ -21,8 +24,13 @@ D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartma
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\mapper\SysUserMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\mapper\SysUserRoleMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\mapper\UserAddressMapper.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\AuthService.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\CartItemService.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\FileService.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\AuthServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\CartItemServiceImpl.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\FileServiceImpl.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\LoginServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\MallOrderServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\OrderItemServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\PaymentRecordServiceImpl.java
@@ -34,6 +42,7 @@ D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartma
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\SysUserRoleServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\SysUserServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\UserAddressServiceImpl.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\LoginService.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\MallOrderService.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\OrderItemService.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\PaymentRecordService.java
@@ -45,3 +54,5 @@ D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartma
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\SysUserRoleService.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\SysUserService.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\UserAddressService.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\vo\login\CaptchaVo.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\vo\login\LoginVo.java

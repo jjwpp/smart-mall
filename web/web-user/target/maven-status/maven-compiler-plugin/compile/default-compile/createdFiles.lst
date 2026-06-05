@@ -22,6 +22,7 @@ com\example\smartmall\user\service\CartItemService.class
 com\example\smartmall\user\service\Impl\ProductSkuServiceImpl.class
 com\example\smartmall\user\service\ProductSkuService.class
 com\example\smartmall\user\service\ProductReviewService.class
+com\example\smartmall\user\UserWebApplication.class
 com\example\smartmall\user\mapper\ProductCategoryMapper.class
 com\example\smartmall\user\service\Impl\ProductServiceImpl.class
 com\example\smartmall\user\controller\UserAddressController.class
