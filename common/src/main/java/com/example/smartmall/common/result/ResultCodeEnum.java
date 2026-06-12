@@ -40,7 +40,12 @@ public enum ResultCodeEnum {
 
 
     TOKEN_EXPIRED(601, "token过期"),
-    TOKEN_INVALID(602, "token非法");
+    TOKEN_INVALID(602, "token非法"),
+
+    AFTER_SALE_NOT_FOUND(701, "售后单不存在"),
+    AFTER_SALE_STATUS_ERROR(702, "售后状态不允许此操作"),
+    AFTER_SALE_ORDER_NOT_PAID(703, "订单未支付，无法申请售后"),
+    AFTER_SALE_ALREADY_EXISTS(704, "该订单已有进行中的售后申请");
 
 
     private final Integer code;

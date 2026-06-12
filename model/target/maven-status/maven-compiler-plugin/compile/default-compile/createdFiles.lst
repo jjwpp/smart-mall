@@ -1,6 +1,7 @@
 com\example\smartmall\model\entity\PaymentRecord.class
 com\example\smartmall\model\dto\LoginResponse$UserInfo.class
 com\example\smartmall\model\dto\RegisterRequest.class
+com\example\smartmall\model\entity\AfterSale.class
 com\example\smartmall\model\entity\Product.class
 com\example\smartmall\model\dto\LoginRequest.class
 com\example\smartmall\model\entity\CartItem.class

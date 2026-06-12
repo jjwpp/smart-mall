@@ -3,10 +3,12 @@ com\example\smartmall\admin\service\CartItemService.class
 com\example\smartmall\admin\mapper\ProductCategoryMapper.class
 com\example\smartmall\admin\vo\login\CaptchaVo.class
 com\example\smartmall\admin\AdminWebApplication.class
+com\example\smartmall\admin\mapper\AfterSaleMapper.class
 com\example\smartmall\admin\service\ProductReviewService.class
 com\example\smartmall\admin\service\Impl\OrderItemServiceImpl.class
 com\example\smartmall\admin\service\Impl\UserAddressServiceImpl.class
 com\example\smartmall\admin\service\Impl\CartItemServiceImpl.class
+com\example\smartmall\admin\service\Impl\AfterSaleServiceImpl.class
 com\example\smartmall\admin\service\MallOrderService.class
 com\example\smartmall\admin\service\Impl\ProductServiceImpl.class
 com\example\smartmall\admin\service\Impl\SysUserRoleServiceImpl.class
@@ -16,7 +18,9 @@ com\example\smartmall\admin\service\AuthService.class
 com\example\smartmall\admin\service\Impl\ProductReviewServiceImpl.class
 com\example\smartmall\admin\service\ProductService.class
 com\example\smartmall\admin\service\Impl\FileServiceImpl.class
+com\example\smartmall\admin\service\AfterSaleService.class
 com\example\smartmall\admin\service\ProductSkuService.class
+com\example\smartmall\admin\controller\AfterSaleController.class
 com\example\smartmall\admin\mapper\SysUserMapper.class
 com\example\smartmall\admin\service\OrderItemService.class
 com\example\smartmall\admin\mapper\ProductMapper.class

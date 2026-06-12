@@ -1,4 +1,5 @@
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\AdminWebApplication.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\controller\AfterSaleController.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\controller\AuthController.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\controller\FileUploadController.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\controller\login\LoginController.java
@@ -12,6 +13,7 @@ D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartma
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\controller\SysUserController.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\controller\SysUserRoleController.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\custom\config\Knife4jConfiguration.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\mapper\AfterSaleMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\mapper\CartItemMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\mapper\MallOrderMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\mapper\OrderItemMapper.java
@@ -24,9 +26,11 @@ D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartma
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\mapper\SysUserMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\mapper\SysUserRoleMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\mapper\UserAddressMapper.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\AfterSaleService.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\AuthService.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\CartItemService.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\FileService.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\AfterSaleServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\AuthServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\CartItemServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\FileServiceImpl.java

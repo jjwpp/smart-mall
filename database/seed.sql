@@ -46,3 +46,6 @@ INSERT INTO payment_record (id, order_id, payment_no, channel, amount, status) V
 
 INSERT INTO product_review (id, user_id, product_id, order_id, rating, content) VALUES
 (1, 2, 1, 1, 5, '示例评价：商品展示清晰，适合实训演示。');
+
+INSERT INTO after_sale (id, after_sale_no, user_id, order_id, type, reason, refund_amount, status) VALUES
+(1, 'AS202606020001', 2, 1, 'RETURN_REFUND', '商品与描述不符，申请退货退款', 99.00, 'PENDING_REVIEW');

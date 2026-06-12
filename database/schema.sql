@@ -5,6 +5,7 @@ CREATE DATABASE IF NOT EXISTS smart_mall
 USE smart_mall;
 
 DROP TABLE IF EXISTS product_review;
+DROP TABLE IF EXISTS after_sale;
 DROP TABLE IF EXISTS payment_record;
 DROP TABLE IF EXISTS order_item;
 DROP TABLE IF EXISTS mall_order;
@@ -161,6 +162,25 @@ CREATE TABLE payment_record (
     INDEX idx_payment_record_order_id (order_id),
     INDEX idx_payment_record_status (status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='支付记录表';
+
+CREATE TABLE after_sale (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    after_sale_no VARCHAR(64) NOT NULL UNIQUE COMMENT '售后单号',
+    user_id BIGINT NOT NULL COMMENT '申请用户ID',
+    order_id BIGINT NOT NULL COMMENT '关联订单ID',
+    type VARCHAR(32) NOT NULL COMMENT '售后类型：RETURN_REFUND退货退款，REFUND_ONLY仅退款',
+    reason VARCHAR(500) COMMENT '申请原因',
+    refund_amount DECIMAL(10, 2) NOT NULL COMMENT '退款金额',
+    status VARCHAR(32) NOT NULL DEFAULT 'PENDING_REVIEW' COMMENT '售后状态：PENDING_REVIEW待审核，APPROVED已通过，REJECTED已驳回，CANCELLED已取消，COMPLETED已完成',
+    reject_reason VARCHAR(500) COMMENT '驳回原因',
+    reviewed_by BIGINT COMMENT '审核人ID',
+    reviewed_at DATETIME COMMENT '审核时间',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_after_sale_user_id (user_id),
+    INDEX idx_after_sale_order_id (order_id),
+    INDEX idx_after_sale_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后申请表';
 
 CREATE TABLE product_review (
     id BIGINT PRIMARY KEY AUTO_INCREMENT,

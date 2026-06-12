@@ -1,0 +1,38 @@
+server:
+  port: 8202
+
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:mysql://192.168.10.101:3306/smart_mall?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2b8
+    username: root
+    password: Root@123456
+    hikari:
+      connection-test-query: SELECT 1
+      connection-timeout: 60000
+      idle-timeout: 500000
+      max-lifetime: 540000
+      maximum-pool-size: 12
+      minimum-idle: 10
+      pool-name: UserWebHikariPool
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:mapper/*.xml
+
+smart-mall:
+  jwt:
+    issuer: smart-mall
+    access-token-expire-minutes: 120
+    secret: smart-mall-jwt-secret-key-2026-min-length-32-bytes!!
+
+springdoc:
+  default-flat-param-object: true
+
+# Minio配置
+minio:
+  endpoint: http://192.168.10.101:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: smart-mall
