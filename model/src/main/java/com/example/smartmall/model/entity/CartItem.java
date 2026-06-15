@@ -54,7 +54,11 @@ public class CartItem {
     @TableField(exist = false)
     private BigDecimal productPrice;
 
-    /** 封面图URL */
+    /** 封面图URL（商品主图） */
     @TableField(exist = false)
     private String coverUrl;
+
+    /** SKU图片URL（优先于coverUrl显示） */
+    @TableField(exist = false)
+    private String skuImageUrl;
 }

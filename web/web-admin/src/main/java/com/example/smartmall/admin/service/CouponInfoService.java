@@ -1,0 +1,7 @@
+package com.example.smartmall.admin.service;
+
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.example.smartmall.model.entity.CouponInfo;
+
+public interface CouponInfoService extends IService<CouponInfo> {
+}

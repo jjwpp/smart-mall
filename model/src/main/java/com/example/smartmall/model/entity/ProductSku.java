@@ -24,6 +24,9 @@ public class ProductSku {
     /** SKU名称 */
     private String skuName;
 
+    /** SKU图片URL */
+    private String imageUrl;
+
     /** 规格组合（JSON），例如颜色、尺寸 */
     private String specs;
 
