@@ -45,7 +45,15 @@ public enum ResultCodeEnum {
     AFTER_SALE_NOT_FOUND(701, "售后单不存在"),
     AFTER_SALE_STATUS_ERROR(702, "售后状态不允许此操作"),
     AFTER_SALE_ORDER_NOT_PAID(703, "订单未支付，无法申请售后"),
-    AFTER_SALE_ALREADY_EXISTS(704, "该订单已有进行中的售后申请");
+    AFTER_SALE_ALREADY_EXISTS(704, "该订单已有进行中的售后申请"),
+
+    // ==================== 邮箱验证码 ====================
+    EMAIL_FORMAT_ERROR(801, "邮箱格式不正确"),
+    EMAIL_CODE_SEND_FAILED(802, "验证码发送失败，请稍后重试"),
+    EMAIL_CODE_SEND_TOO_OFTEN(803, "验证码发送过于频繁，请60秒后重试"),
+    EMAIL_CODE_ERROR(804, "验证码错误"),
+    EMAIL_CODE_EXPIRED(805, "验证码已过期，请重新获取"),
+    EMAIL_AUTO_REGISTER_FAILED(806, "自动注册失败，请联系管理员");
 
 
     private final Integer code;

@@ -7,7 +7,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * 用户端 Web 服务 — 商品浏览、购物车、订单、支付、评价、地址
  * 端口：8202（商品）+ 8203（交易）合并为单服务
  */
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {
+        "com.example.smartmall.user",
+        "com.example.smartmall.common"
+})
 public class UserWebApplication {
     public static void main(String[] args) {
         SpringApplication.run(UserWebApplication.class, args);

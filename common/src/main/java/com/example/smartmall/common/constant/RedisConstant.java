@@ -10,4 +10,14 @@ public class RedisConstant {
     // APP登录验证码缓存有效期
     public static final Integer APP_LOGIN_CODE_TIME_SEC = 60;
     public static final Integer APP_LOGIN_CODE_TTL_SEC = 60 * 10;
+
+    // ==================== 邮箱验证码 ====================
+    // 邮箱验证码缓存前缀
+    public static final String EMAIL_CODE_PREFIX = "email:code:";
+    // 邮箱发送冷却标记前缀
+    public static final String EMAIL_COOLDOWN_PREFIX = "email:cooldown:";
+    // 验证码有效期（秒）
+    public static final Integer EMAIL_CODE_TTL_SEC = 300;  // 5分钟
+    // 发送冷却时间（秒）
+    public static final Integer EMAIL_COOLDOWN_SEC = 60;   // 60秒
 }

@@ -1,10 +1,12 @@
 package com.example.smartmall.model.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -37,4 +39,22 @@ public class CartItem {
 
     /** 更新时间 */
     private LocalDateTime updatedAt;
+
+    // ==================== 以下为展示字段（不映射数据库） ====================
+
+    /** 商品名称 */
+    @TableField(exist = false)
+    private String productName;
+
+    /** SKU 名称 */
+    @TableField(exist = false)
+    private String skuName;
+
+    /** 商品价格（取SKU价格，若无SKU则取商品默认价格） */
+    @TableField(exist = false)
+    private BigDecimal productPrice;
+
+    /** 封面图URL */
+    @TableField(exist = false)
+    private String coverUrl;
 }

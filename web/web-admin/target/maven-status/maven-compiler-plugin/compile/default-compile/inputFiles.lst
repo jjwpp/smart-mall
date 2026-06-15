@@ -47,6 +47,7 @@ D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartma
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\SysUserServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\Impl\UserAddressServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\LoginService.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\MailService.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\MallOrderService.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\OrderItemService.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\PaymentRecordService.java
@@ -59,4 +60,6 @@ D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartma
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\SysUserService.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\service\UserAddressService.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\vo\login\CaptchaVo.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\vo\login\EmailCodeVo.java
+D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\vo\login\EmailLoginVo.java
 D:\Web-code\smartmall\smart-mall\web\web-admin\src\main\java\com\example\smartmall\admin\vo\login\LoginVo.java

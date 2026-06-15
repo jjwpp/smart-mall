@@ -20,6 +20,21 @@ spring:
       host: 192.168.10.101
       port: 6379
       database: 0
+  # ==================== Spring Mail 配置（QQ邮箱验证码） ====================
+  mail:
+    host: smtp.qq.com
+    port: 587
+    username: 1502770757@qq.com
+    password: jjumbcvbvyvzhfdd  # 在QQ邮箱->设置->账户->POP3/SMTP服务中获取
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+        debug: false
 
 # 用于打印框架生成的sql语句，便于调试
 mybatis-plus:
@@ -48,5 +63,3 @@ minio:
   access-key: minioadmin
   secret-key: minioadmin
   bucket-name: smart-mall
-
-
