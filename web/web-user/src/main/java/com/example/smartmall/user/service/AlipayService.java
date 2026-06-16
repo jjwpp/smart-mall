@@ -20,6 +20,11 @@ public interface AlipayService {
     void handleNotify(Map<String, String> params);
 
     /**
+     * 创建扫码支付，返回支付宝二维码 URL（alipay.trade.precreate）
+     */
+    String createQrCode(Long orderId);
+
+    /**
      * 查询订单支付状态
      */
     PaymentRecord queryStatus(Long orderId);

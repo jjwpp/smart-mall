@@ -39,6 +39,12 @@ public class PaymentRecord {
     /** 支付完成时间 */
     private LocalDateTime paidAt;
 
+    /** 支付宝二维码 URL */
+    private String qrCode;
+
+    /** 二维码过期时间 */
+    private LocalDateTime qrCodeExpireTime;
+
     /** 创建时间 */
     private LocalDateTime createdAt;
 

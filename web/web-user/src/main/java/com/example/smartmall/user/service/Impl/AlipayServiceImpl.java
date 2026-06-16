@@ -4,7 +4,9 @@ import com.alipay.api.AlipayApiException;
 import com.alipay.api.AlipayClient;
 import com.alipay.api.internal.util.AlipaySignature;
 import com.alipay.api.request.AlipayTradePagePayRequest;
+import com.alipay.api.request.AlipayTradePrecreateRequest;
 import com.alipay.api.request.AlipayTradeQueryRequest;
+import com.alipay.api.response.AlipayTradePrecreateResponse;
 import com.alipay.api.response.AlipayTradeQueryResponse;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.example.smartmall.common.alipay.AlipayProperties;
@@ -73,6 +75,59 @@ public class AlipayServiceImpl implements AlipayService {
             return alipayClient.pageExecute(request).getBody();
         } catch (AlipayApiException e) {
             log.error("创建支付宝支付失败: orderId={}", orderId, e);
+            throw new BusinessException(ResultCodeEnum.PAYMENT_CREATE_ERROR, e.getErrMsg());
+        }
+    }
+
+    @Override
+    public String createQrCode(Long orderId) {
+        // 1. 查询订单
+        MallOrder order = mallOrderMapper.selectById(orderId);
+        if (order == null) {
+            throw new BusinessException(ResultCodeEnum.PAYMENT_ORDER_NOT_FOUND);
+        }
+        if (!"PENDING_PAYMENT".equals(order.getStatus())) {
+            throw new BusinessException(ResultCodeEnum.PAYMENT_ORDER_STATUS_ERROR, "当前状态: " + order.getStatus());
+        }
+
+        // 2. 查询或创建支付记录
+        PaymentRecord record = findOrCreateRecord(order);
+
+        // 如果已经有二维码且未过期（5分钟），直接返回
+        if (record.getQrCode() != null && record.getQrCodeExpireTime() != null
+                && record.getQrCodeExpireTime().isAfter(LocalDateTime.now())) {
+            log.info("复用未过期的二维码: orderId={}", orderId);
+            return record.getQrCode();
+        }
+
+        // 3. 调用支付宝预下单生成二维码
+        AlipayTradePrecreateRequest request = new AlipayTradePrecreateRequest();
+        request.setNotifyUrl(alipayProperties.getNotifyUrl());
+
+        String bizContent = String.format(
+                "{\"out_trade_no\":\"%s\",\"total_amount\":\"%s\",\"subject\":\"%s\"}",
+                record.getPaymentNo(),
+                order.getPayAmount().toString(),
+                "SmartMall订单-" + order.getOrderNo()
+        );
+        request.setBizContent(bizContent);
+
+        try {
+            AlipayTradePrecreateResponse response = alipayClient.execute(request);
+            if (response.isSuccess()) {
+                String qrCode = response.getQrCode();
+                // 保存二维码，设置5分钟过期
+                record.setQrCode(qrCode);
+                record.setQrCodeExpireTime(LocalDateTime.now().plusMinutes(5));
+                paymentRecordMapper.updateById(record);
+                log.info("生成支付宝二维码: orderId={} paymentNo={}", orderId, record.getPaymentNo());
+                return qrCode;
+            } else {
+                log.error("支付宝预下单失败: code={} msg={}", response.getCode(), response.getMsg());
+                throw new BusinessException(ResultCodeEnum.PAYMENT_CREATE_ERROR, response.getMsg());
+            }
+        } catch (AlipayApiException e) {
+            log.error("创建支付宝二维码失败: orderId={}", orderId, e);
             throw new BusinessException(ResultCodeEnum.PAYMENT_CREATE_ERROR, e.getErrMsg());
         }
     }
@@ -203,7 +258,12 @@ public class AlipayServiceImpl implements AlipayService {
             record.setOrderId(order.getId());
             record.setPaymentNo("PAY" + System.currentTimeMillis());
             record.setChannel("ALIPAY_SANDBOX");
-            record.setAmount(order.getPayAmount());
+            // 优先取 payAmount，为空则取 totalAmount
+            java.math.BigDecimal amount = order.getPayAmount() != null ? order.getPayAmount() : order.getTotalAmount();
+            if (amount == null) {
+                throw new BusinessException(ResultCodeEnum.FAIL, "订单金额异常，无法创建支付");
+            }
+            record.setAmount(amount);
             record.setStatus("UNPAID");
             paymentRecordMapper.insert(record);
         }
