@@ -9,9 +9,11 @@ com\example\smartmall\model\entity\SysRole.class
 com\example\smartmall\model\entity\ProductCategory.class
 com\example\smartmall\model\entity\SysUserRole.class
 com\example\smartmall\model\entity\UserAddress.class
+com\example\smartmall\model\entity\CouponInfo.class
 com\example\smartmall\model\entity\ProductReview.class
 com\example\smartmall\model\entity\OrderItem.class
 com\example\smartmall\model\entity\MallOrder.class
 com\example\smartmall\model\dto\LoginResponse.class
 com\example\smartmall\model\entity\SysUser.class
+com\example\smartmall\model\entity\UserCoupon.class
 com\example\smartmall\model\entity\ProductSku.class

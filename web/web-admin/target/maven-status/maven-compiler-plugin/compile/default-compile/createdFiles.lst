@@ -1,5 +1,6 @@
 com\example\smartmall\admin\mapper\CartItemMapper.class
 com\example\smartmall\admin\service\CartItemService.class
+com\example\smartmall\admin\controller\CouponManageController.class
 com\example\smartmall\admin\mapper\ProductCategoryMapper.class
 com\example\smartmall\admin\vo\login\CaptchaVo.class
 com\example\smartmall\admin\AdminWebApplication.class
@@ -8,11 +9,13 @@ com\example\smartmall\admin\service\ProductReviewService.class
 com\example\smartmall\admin\service\impl\LoginServiceImpl.class
 com\example\smartmall\admin\service\impl\AuthServiceImpl.class
 com\example\smartmall\admin\service\MallOrderService.class
+com\example\smartmall\admin\service\impl\CouponInfoServiceImpl.class
 com\example\smartmall\admin\service\impl\OrderItemServiceImpl.class
 com\example\smartmall\admin\service\impl\AfterSaleServiceImpl.class
 com\example\smartmall\admin\controller\AuthController.class
 com\example\smartmall\admin\mapper\SysRoleMapper.class
 com\example\smartmall\admin\service\AuthService.class
+com\example\smartmall\admin\mapper\CouponInfoMapper.class
 com\example\smartmall\admin\service\impl\PaymentRecordServiceImpl.class
 com\example\smartmall\admin\service\impl\SysUserRoleServiceImpl.class
 com\example\smartmall\admin\service\ProductService.class
@@ -45,6 +48,7 @@ com\example\smartmall\admin\controller\PaymentRecordController.class
 com\example\smartmall\admin\controller\ProductCategoryController.class
 com\example\smartmall\admin\controller\ProductReviewController.class
 com\example\smartmall\admin\mapper\ProductReviewMapper.class
+com\example\smartmall\admin\mapper\UserCouponMapper.class
 com\example\smartmall\admin\service\impl\SysRoleServiceImpl.class
 com\example\smartmall\admin\controller\SysUserRoleController.class
 com\example\smartmall\admin\custom\config\Knife4jConfiguration.class
@@ -58,6 +62,7 @@ com\example\smartmall\admin\service\PaymentRecordService.class
 com\example\smartmall\admin\mapper\ProductSkuMapper.class
 com\example\smartmall\admin\mapper\MallOrderMapper.class
 com\example\smartmall\admin\controller\ProductSkuController.class
+com\example\smartmall\admin\service\CouponInfoService.class
 com\example\smartmall\admin\service\SysRoleService.class
 com\example\smartmall\admin\service\UserAddressService.class
 com\example\smartmall\admin\service\impl\ProductReviewServiceImpl.class

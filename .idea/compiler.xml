@@ -6,20 +6,15 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="common" />
-        <module name="web" />
         <module name="web-user" />
         <module name="model" />
+        <module name="common" />
+        <module name="web-ai" />
+        <module name="web" />
         <module name="web-admin" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel target="17">
-      <module name="common" target="17" />
-      <module name="model" target="17" />
-      <module name="web" target="17" />
-      <module name="web-admin" target="17" />
-      <module name="web-user" target="17" />
-    </bytecodeTargetLevel>
+    <bytecodeTargetLevel target="17" />
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
@@ -37,6 +32,7 @@
       <module name="smart-mall-user-service" options="-parameters" />
       <module name="web" options="-parameters" />
       <module name="web-admin" options="-parameters" />
+      <module name="web-ai" options="-parameters" />
       <module name="web-user" options="-parameters" />
     </option>
   </component>

@@ -3,6 +3,7 @@ D:\Web-code\smartmall\smart-mall\model\src\main\java\com\example\smartmall\model
 D:\Web-code\smartmall\smart-mall\model\src\main\java\com\example\smartmall\model\dto\RegisterRequest.java
 D:\Web-code\smartmall\smart-mall\model\src\main\java\com\example\smartmall\model\entity\AfterSale.java
 D:\Web-code\smartmall\smart-mall\model\src\main\java\com\example\smartmall\model\entity\CartItem.java
+D:\Web-code\smartmall\smart-mall\model\src\main\java\com\example\smartmall\model\entity\CouponInfo.java
 D:\Web-code\smartmall\smart-mall\model\src\main\java\com\example\smartmall\model\entity\MallOrder.java
 D:\Web-code\smartmall\smart-mall\model\src\main\java\com\example\smartmall\model\entity\OrderItem.java
 D:\Web-code\smartmall\smart-mall\model\src\main\java\com\example\smartmall\model\entity\PaymentRecord.java
@@ -14,3 +15,4 @@ D:\Web-code\smartmall\smart-mall\model\src\main\java\com\example\smartmall\model
 D:\Web-code\smartmall\smart-mall\model\src\main\java\com\example\smartmall\model\entity\SysUser.java
 D:\Web-code\smartmall\smart-mall\model\src\main\java\com\example\smartmall\model\entity\SysUserRole.java
 D:\Web-code\smartmall\smart-mall\model\src\main\java\com\example\smartmall\model\entity\UserAddress.java
+D:\Web-code\smartmall\smart-mall\model\src\main\java\com\example\smartmall\model\entity\UserCoupon.java
