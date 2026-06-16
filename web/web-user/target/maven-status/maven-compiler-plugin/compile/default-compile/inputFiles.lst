@@ -3,6 +3,7 @@ D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmal
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\controller\CouponController.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\controller\FileUploadController.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\controller\MallOrderController.java
+D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\controller\PayController.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\controller\PaymentRecordController.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\controller\ProductController.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\controller\ProductReviewController.java
@@ -20,9 +21,11 @@ D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmal
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\mapper\UserAddressMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\mapper\UserCouponMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\AfterSaleService.java
+D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\AlipayService.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\CartItemService.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\FileService.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\Impl\AfterSaleServiceImpl.java
+D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\Impl\AlipayServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\Impl\CartItemServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\Impl\FileServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\Impl\MallOrderServiceImpl.java

@@ -5,10 +5,13 @@ com\example\smartmall\user\service\impl\ProductSkuServiceImpl.class
 com\example\smartmall\user\service\PaymentRecordService.class
 com\example\smartmall\user\controller\AfterSaleController.class
 com\example\smartmall\user\mapper\ProductMapper.class
+com\example\smartmall\user\controller\PayController.class
 com\example\smartmall\user\service\UserAddressService.class
 com\example\smartmall\user\service\MallOrderService.class
+com\example\smartmall\user\service\impl\AlipayServiceImpl.class
 com\example\smartmall\user\controller\MallOrderController.class
 com\example\smartmall\user\service\CartItemService.class
+com\example\smartmall\user\service\AlipayService.class
 com\example\smartmall\user\service\ProductReviewService.class
 com\example\smartmall\user\mapper\ProductCategoryMapper.class
 com\example\smartmall\user\controller\UserAddressController.class

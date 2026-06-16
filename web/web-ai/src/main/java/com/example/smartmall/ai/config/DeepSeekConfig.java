@@ -2,13 +2,11 @@ package com.example.smartmall.ai.config;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.context.annotation.Configuration;
 
 /**
  * DeepSeek AI 配置属性
  */
 @Data
-@Configuration
 @ConfigurationProperties(prefix = "deepseek")
 public class DeepSeekConfig {
 

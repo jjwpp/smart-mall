@@ -10,10 +10,14 @@ D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\entity\AiSession.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\mapper\AiMessageMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\mapper\AiSessionMapper.java
+D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\mapper\CartRagMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\mapper\CategoryRagMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\mapper\CouponRagMapper.java
+D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\mapper\MallOrderRagMapper.java
+D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\mapper\OrderItemRagMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\mapper\ProductRagMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\mapper\ProductSkuRagMapper.java
+D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\mapper\UserAddressRagMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\service\AiMessageService.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\service\AiService.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\service\AiSessionService.java

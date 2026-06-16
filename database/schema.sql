@@ -184,6 +184,7 @@ CREATE TABLE payment_record (
     id          BIGINT         PRIMARY KEY AUTO_INCREMENT,
     order_id    BIGINT         NOT NULL                  COMMENT '订单ID',
     payment_no  VARCHAR(64)    NOT NULL UNIQUE           COMMENT '支付流水号',
+    trade_no    VARCHAR(64)                              COMMENT '支付宝交易号',
     channel     VARCHAR(32)    NOT NULL DEFAULT 'ALIPAY_SANDBOX'
                                COMMENT '支付渠道',
     amount      DECIMAL(10, 2) NOT NULL                  COMMENT '支付金额',

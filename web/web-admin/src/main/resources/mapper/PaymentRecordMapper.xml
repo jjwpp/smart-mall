@@ -5,6 +5,7 @@
         <id property="id" column="id"/>
         <result property="orderId" column="order_id"/>
         <result property="paymentNo" column="payment_no"/>
+        <result property="tradeNo" column="trade_no"/>
         <result property="channel" column="channel"/>
         <result property="amount" column="amount"/>
         <result property="status" column="status"/>
@@ -13,6 +14,6 @@
         <result property="updatedAt" column="updated_at"/>
     </resultMap>
     <sql id="Base_Column_List">
-        id, order_id, payment_no, channel, amount, status, paid_at, created_at, updated_at
+        id, order_id, payment_no, trade_no, channel, amount, status, paid_at, created_at, updated_at
     </sql>
 </mapper>

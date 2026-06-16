@@ -62,6 +62,18 @@ public class AiServiceImpl implements AiService {
     @Resource
     private CartRagMapper cartRagMapper;
 
+    @Resource
+    private MallOrderRagMapper mallOrderRagMapper;
+
+    @Resource
+    private OrderItemRagMapper orderItemRagMapper;
+
+    @Resource
+    private UserAddressRagMapper userAddressRagMapper;
+
+    @Resource
+    private PaymentRagMapper paymentRagMapper;
+
     @Resource(name = "aiExecutor")
     private Executor aiExecutor;
 
@@ -135,6 +147,54 @@ public class AiServiceImpl implements AiService {
                                         "product_id", Map.of("type", "integer", "description", "商品ID")
                                 ),
                                 "required", List.of("product_id")
+                        )
+                )
+        ));
+
+        // 工具5：去结算 / 创建订单
+        tools.add(Map.of(
+                "type", "function",
+                "function", Map.of(
+                        "name", "checkout",
+                        "description", "将购物车中的商品结算生成订单。当用户说'去结算'、'结账'、'下单'、'帮我生成订单'、'购买购物车里的东西'时调用。调用前应先通过 get_cart 确认购物车不为空。",
+                        "parameters", Map.of(
+                                "type", "object",
+                                "properties", Map.of(
+                                        "address_id", Map.of("type", "integer", "description", "收货地址ID。如用户未指定，可为null，系统将使用默认地址。")
+                                ),
+                                "required", List.of()
+                        )
+                )
+        ));
+
+        // 工具6：查看我的订单
+        tools.add(Map.of(
+                "type", "function",
+                "function", Map.of(
+                        "name", "get_my_orders",
+                        "description", "查看当前用户的订单列表。当用户询问'我的订单'、'订单状态'、'买了什么'时调用。",
+                        "parameters", Map.of(
+                                "type", "object",
+                                "properties", Map.of(
+                                        "status", Map.of("type", "string", "description", "订单状态筛选：PENDING_PAYMENT/PAID/SHIPPED/COMPLETED/CANCELLED，不传则查全部")
+                                ),
+                                "required", List.of()
+                        )
+                )
+        ));
+
+        // 工具7：付款
+        tools.add(Map.of(
+                "type", "function",
+                "function", Map.of(
+                        "name", "pay_order",
+                        "description", "对待付款订单执行付款操作。当用户说'付款'、'支付'、'去付款'时调用。需要用户指定订单ID或订单号。",
+                        "parameters", Map.of(
+                                "type", "object",
+                                "properties", Map.of(
+                                        "order_id", Map.of("type", "integer", "description", "要付款的订单ID")
+                                ),
+                                "required", List.of("order_id")
                         )
                 )
         ));
@@ -390,6 +450,9 @@ public class AiServiceImpl implements AiService {
                 case "add_to_cart" -> addToCart(args, userId);
                 case "get_cart" -> getCart(userId);
                 case "get_product_detail" -> getProductDetail(args);
+                case "checkout" -> checkout(args, userId);
+                case "get_my_orders" -> getMyOrders(args, userId);
+                case "pay_order" -> payOrder(args, userId);
                 default -> "{\"error\":\"未知工具: " + funcName + "\"}";
             };
         } catch (Exception e) {
@@ -617,6 +680,243 @@ public class AiServiceImpl implements AiService {
         }
     }
 
+    /**
+     * 工具：去结算 — 将购物车商品生成订单
+     */
+    private String checkout(Map<String, Object> args, Long userId) {
+        // 1. 获取购物车中选中的商品
+        List<CartItem> cartItems = cartRagMapper.selectList(
+                new LambdaQueryWrapper<CartItem>()
+                        .eq(CartItem::getUserId, userId));
+        if (cartItems.isEmpty()) {
+            return "{\"success\":false,\"message\":\"购物车是空的，请先加入商品再结算\"}";
+        }
+
+        // 2. 获取收货地址
+        Long addressId = toLong(args.get("address_id"));
+        UserAddress address;
+        if (addressId != null) {
+            address = userAddressRagMapper.selectById(addressId);
+            if (address == null || !address.getUserId().equals(userId)) {
+                return "{\"success\":false,\"message\":\"收货地址不存在，请检查地址信息\"}";
+            }
+        } else {
+            // 使用默认地址
+            List<UserAddress> addresses = userAddressRagMapper.selectList(
+                    new LambdaQueryWrapper<UserAddress>()
+                            .eq(UserAddress::getUserId, userId)
+                            .eq(UserAddress::getIsDefault, 1));
+            if (addresses.isEmpty()) {
+                // 没有默认地址，取第一个
+                addresses = userAddressRagMapper.selectList(
+                        new LambdaQueryWrapper<UserAddress>()
+                                .eq(UserAddress::getUserId, userId));
+            }
+            if (addresses.isEmpty()) {
+                return "{\"success\":false,\"message\":\"没有收货地址，请先在「收货地址」页面添加地址后再结算\"}";
+            }
+            address = addresses.get(0);
+        }
+
+        // 3. 计算金额并构建订单明细
+        List<OrderItem> orderItems = new ArrayList<>();
+        BigDecimal totalAmount = BigDecimal.ZERO;
+
+        for (CartItem ci : cartItems) {
+            Product product = productRagMapper.selectById(ci.getProductId());
+            if (product == null || product.getStatus() != 1) continue;
+
+            OrderItem oi = new OrderItem();
+            oi.setProductId(ci.getProductId());
+            oi.setProductName(product.getName());
+            oi.setQuantity(ci.getQuantity() != null ? ci.getQuantity() : 1);
+
+            BigDecimal price = product.getPrice();
+            if (ci.getSkuId() != null) {
+                oi.setSkuId(ci.getSkuId());
+                ProductSku sku = productSkuRagMapper.selectById(ci.getSkuId());
+                if (sku != null) {
+                    oi.setSkuName(sku.getSkuName());
+                    if (sku.getPrice() != null) price = sku.getPrice();
+                }
+            }
+            oi.setProductPrice(price);
+            totalAmount = totalAmount.add(price.multiply(BigDecimal.valueOf(oi.getQuantity())));
+            orderItems.add(oi);
+        }
+
+        if (orderItems.isEmpty()) {
+            return "{\"success\":false,\"message\":\"购物车中没有有效商品，请检查商品状态\"}";
+        }
+
+        // 4. 生成订单号
+        String orderNo = "AI" + System.currentTimeMillis() +
+                String.format("%04d", new Random().nextInt(10000));
+
+        // 5. 创建订单
+        MallOrder order = new MallOrder();
+        order.setOrderNo(orderNo);
+        order.setUserId(userId);
+        order.setAddressId(address.getId());
+        order.setTotalAmount(totalAmount);
+        order.setPayAmount(totalAmount);
+        order.setStatus("PENDING_PAYMENT");
+        mallOrderRagMapper.insert(order);
+
+        // 6. 保存订单明细
+        for (OrderItem oi : orderItems) {
+            oi.setOrderId(order.getId());
+            orderItemRagMapper.insert(oi);
+        }
+
+        // 7. 清空购物车
+        cartRagMapper.delete(new LambdaQueryWrapper<CartItem>().eq(CartItem::getUserId, userId));
+
+        // 8. 构建返回信息
+        StringBuilder itemsDesc = new StringBuilder();
+        for (OrderItem oi : orderItems) {
+            itemsDesc.append(oi.getProductName())
+                    .append(oi.getSkuName() != null ? "（" + oi.getSkuName() + "）" : "")
+                    .append(" ×").append(oi.getQuantity())
+                    .append(" ¥").append(oi.getProductPrice())
+                    .append("; ");
+        }
+
+        try {
+            return objectMapper.writeValueAsString(Map.of(
+                    "success", true,
+                    "order_no", orderNo,
+                    "order_id", order.getId(),
+                    "total_amount", totalAmount,
+                    "item_count", orderItems.size(),
+                    "address", address.getProvince() + address.getCity() + address.getDistrict() + address.getDetail(),
+                    "receiver", address.getReceiverName(),
+                    "status", "PENDING_PAYMENT",
+                    "items", itemsDesc.toString(),
+                    "message", "订单已生成，共 " + orderItems.size() + " 件商品，合计 ¥" + totalAmount + "，请尽快付款"
+            ));
+        } catch (Exception e) {
+            return "{\"success\":true,\"order_no\":\"" + orderNo + "\",\"message\":\"订单已生成\"}";
+        }
+    }
+
+    /**
+     * 工具：查看我的订单
+     */
+    private String getMyOrders(Map<String, Object> args, Long userId) {
+        LambdaQueryWrapper<MallOrder> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(MallOrder::getUserId, userId);
+        String status = (String) args.get("status");
+        if (status != null && !status.isEmpty()) {
+            wrapper.eq(MallOrder::getStatus, status);
+        }
+        wrapper.orderByDesc(MallOrder::getCreatedAt);
+        wrapper.last("LIMIT 10");
+        List<MallOrder> orders = mallOrderRagMapper.selectList(wrapper);
+
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (MallOrder o : orders) {
+            Map<String, Object> entry = new LinkedHashMap<>();
+            entry.put("order_id", o.getId());
+            entry.put("order_no", o.getOrderNo());
+            entry.put("total_amount", o.getTotalAmount());
+            entry.put("status", o.getStatus());
+            entry.put("status_text", switch (o.getStatus()) {
+                case "PENDING_PAYMENT" -> "待付款";
+                case "PAID" -> "已付款";
+                case "SHIPPED" -> "已发货";
+                case "COMPLETED" -> "已完成";
+                case "CANCELLED" -> "已取消";
+                default -> o.getStatus();
+            });
+            entry.put("created_at", o.getCreatedAt() != null ? o.getCreatedAt().toString() : null);
+            result.add(entry);
+        }
+
+        try {
+            return objectMapper.writeValueAsString(Map.of(
+                    "orders", result,
+                    "count", result.size(),
+                    "is_empty", orders.isEmpty()
+            ));
+        } catch (Exception e) {
+            return "{\"orders\":[],\"count\":0,\"is_empty\":true}";
+        }
+    }
+
+    /**
+     * 工具：付款
+     */
+    private String payOrder(Map<String, Object> args, Long userId) {
+        Long orderId = toLong(args.get("order_id"));
+        if (orderId == null) {
+            return "{\"success\":false,\"message\":\"请指定要付款的订单ID\"}";
+        }
+
+        // 查订单
+        MallOrder order = mallOrderRagMapper.selectById(orderId);
+        if (order == null || !order.getUserId().equals(userId)) {
+            return "{\"success\":false,\"message\":\"订单不存在\"}";
+        }
+        if (!"PENDING_PAYMENT".equals(order.getStatus())) {
+            return "{\"success\":false,\"message\":\"订单状态为" + order.getStatus() + "，无需付款\"}";
+        }
+
+        // 查支付记录
+        List<PaymentRecord> records = paymentRagMapper.selectList(
+                new LambdaQueryWrapper<PaymentRecord>()
+                        .eq(PaymentRecord::getOrderId, orderId)
+                        .eq(PaymentRecord::getStatus, "UNPAID"));
+        if (records.isEmpty()) {
+            return "{\"success\":false,\"message\":\"未找到待支付的支付记录\"}";
+        }
+        PaymentRecord record = records.get(0);
+
+        // 模拟付款：更新支付记录
+        record.setStatus("PAID");
+        record.setTradeNo("TRD" + System.currentTimeMillis());
+        record.setPaidAt(java.time.LocalDateTime.now());
+        paymentRagMapper.updateById(record);
+
+        // 更新订单状态
+        order.setStatus("PAID");
+        mallOrderRagMapper.updateById(order);
+
+        // 扣减库存 & 增加销量
+        List<OrderItem> items = orderItemRagMapper.selectList(
+                new LambdaQueryWrapper<OrderItem>()
+                        .eq(OrderItem::getOrderId, orderId));
+        for (OrderItem oi : items) {
+            Product product = productRagMapper.selectById(oi.getProductId());
+            if (product != null) {
+                int newStock = Math.max(0, product.getStock() - oi.getQuantity());
+                product.setStock(newStock);
+                product.setSales((product.getSales() != null ? product.getSales() : 0) + oi.getQuantity());
+                productRagMapper.updateById(product);
+            }
+            if (oi.getSkuId() != null) {
+                ProductSku sku = productSkuRagMapper.selectById(oi.getSkuId());
+                if (sku != null) {
+                    int newSkuStock = Math.max(0, sku.getStock() - oi.getQuantity());
+                    sku.setStock(newSkuStock);
+                    productSkuRagMapper.updateById(sku);
+                }
+            }
+        }
+
+        try {
+            return objectMapper.writeValueAsString(Map.of(
+                    "success", true,
+                    "order_no", order.getOrderNo(),
+                    "amount", record.getAmount(),
+                    "trade_no", record.getTradeNo(),
+                    "message", "付款成功！订单 " + order.getOrderNo() + " 已支付 ¥" + record.getAmount()
+            ));
+        } catch (Exception e) {
+            return "{\"success\":true,\"message\":\"付款成功\"}";
+        }
+    }
+
     // ==================== 辅助方法 ====================
 
     /**
@@ -628,6 +928,9 @@ public class AiServiceImpl implements AiService {
             case "add_to_cart" -> "🛒 正在加入购物车...";
             case "get_cart" -> "🛒 正在查看购物车...";
             case "get_product_detail" -> "📦 正在查询商品详情...";
+            case "checkout" -> "💳 正在结算生成订单...";
+            case "get_my_orders" -> "📋 正在查询订单...";
+            case "pay_order" -> "💳 正在处理付款...";
             default -> "⚙️ 正在执行操作...";
         };
     }
@@ -680,13 +983,17 @@ public class AiServiceImpl implements AiService {
         base += "\n\n## 重要能力\n";
         base += "你拥有以下实际操作能力（通过函数调用）：\n";
         base += "1. 搜索商品：当用户询问商品信息时，先用 search_products 搜索真实数据再回答\n";
-        base += "2. 加入购物车：当用户说'加入购物车'、'帮我加购'、'买了'时，调用 add_to_cart\n";
+        base += "2. 加入购物车：当用户说'加入购物车'、'帮我加购'时，调用 add_to_cart\n";
         base += "3. 查看购物车：当用户问'购物车有什么'时，调用 get_cart\n";
         base += "4. 查看商品详情：当用户想看具体某个商品时，调用 get_product_detail\n";
+        base += "5. 去结算/下单：当用户说'去结算'、'下单'、'结账'时，先调用 get_cart 确认购物车内容，再调用 checkout\n";
+        base += "6. 查看订单：当用户问'我的订单'时，调用 get_my_orders\n";
+        base += "7. 付款：当用户说'付款'、'支付'时，调用 pay_order（需要先知道订单ID，可从 get_my_orders 获取）\n";
         base += "\n规则：\n";
         base += "- 涉及商品查询时必须先调用函数获取真实数据，不要编造\n";
         base += "- 加入购物车前必须确认商品ID（从搜索结果中获取）\n";
-        base += "- 如果没有匹配商品，如实告知用户\n";
+        base += "- 去结算前必须先调用 get_cart 确认购物车不为空\n";
+        base += "- 如果没有匹配商品或购物车为空，如实告知用户\n";
         base += "- 操作成功后简要告知用户结果\n";
 
         return base;

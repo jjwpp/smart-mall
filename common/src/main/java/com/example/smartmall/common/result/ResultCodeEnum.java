@@ -53,7 +53,13 @@ public enum ResultCodeEnum {
     EMAIL_CODE_SEND_TOO_OFTEN(803, "验证码发送过于频繁，请60秒后重试"),
     EMAIL_CODE_ERROR(804, "验证码错误"),
     EMAIL_CODE_EXPIRED(805, "验证码已过期，请重新获取"),
-    EMAIL_AUTO_REGISTER_FAILED(806, "自动注册失败，请联系管理员");
+    EMAIL_AUTO_REGISTER_FAILED(806, "自动注册失败，请联系管理员"),
+
+    // ==================== 支付宝支付 ====================
+    PAYMENT_ORDER_NOT_FOUND(901, "订单不存在"),
+    PAYMENT_ORDER_STATUS_ERROR(902, "订单状态不允许支付"),
+    PAYMENT_CREATE_ERROR(903, "创建支付失败"),
+    PAYMENT_SIGN_ERROR(904, "支付宝回调签名验证失败");
 
 
     private final Integer code;

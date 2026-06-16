@@ -24,6 +24,9 @@ public class PaymentRecord {
     /** 支付流水号 */
     private String paymentNo;
 
+    /** 支付宝交易号 */
+    private String tradeNo;
+
     /** 支付渠道 */
     private String channel;
 

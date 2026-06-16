@@ -1,11 +1,13 @@
 com\example\smartmall\common\mybatisplus\MybatisPlusConfigureation.class
-com\example\smartmall\common\minio\MinioConfiguration.class
-com\example\smartmall\common\config\JwtProperties.class
+com\example\smartmall\common\alipay\AlipayConfig.class
+com\example\smartmall\common\alipay\AlipayProperties.class
 com\example\smartmall\common\config\WebMvcConfig.class
 com\example\smartmall\common\exception\GlobalExceptionHandler.class
 com\example\smartmall\common\result\ResultCodeEnum.class
-com\example\smartmall\common\constant\RedisConstant.class
 com\example\smartmall\common\result\Result.class
 com\example\smartmall\common\minio\MinioProperties.class
 com\example\smartmall\common\exception\BusinessException.class
 com\example\smartmall\common\util\JwtUtils.class
+com\example\smartmall\common\minio\MinioConfiguration.class
+com\example\smartmall\common\config\JwtProperties.class
+com\example\smartmall\common\constant\RedisConstant.class

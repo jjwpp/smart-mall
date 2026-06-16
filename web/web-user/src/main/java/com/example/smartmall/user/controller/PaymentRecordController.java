@@ -36,4 +36,11 @@ public class PaymentRecordController {
     public Result<PaymentRecord> getById(@PathVariable Long id) {
         return Result.ok(paymentRecordService.getById(id));
     }
+
+    @Operation(summary = "执行付款（模拟支付宝沙箱支付）")
+    @PostMapping("/{id}/pay")
+    public Result<PaymentRecord> pay(@PathVariable Long id) {
+        PaymentRecord record = paymentRecordService.pay(id);
+        return Result.ok(record);
+    }
 }
