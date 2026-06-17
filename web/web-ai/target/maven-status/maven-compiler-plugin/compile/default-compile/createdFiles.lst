@@ -2,6 +2,7 @@ com\example\smartmall\ai\mapper\ProductRagMapper.class
 com\example\smartmall\ai\controller\AiChatController.class
 com\example\smartmall\ai\dto\ChatRequest.class
 com\example\smartmall\ai\service\AiMessageService.class
+com\example\smartmall\ai\mapper\PaymentRagMapper.class
 com\example\smartmall\ai\mapper\CartRagMapper.class
 com\example\smartmall\ai\config\AiWebConfig$AiAuthInterceptor.class
 com\example\smartmall\ai\config\DeepSeekConfig.class

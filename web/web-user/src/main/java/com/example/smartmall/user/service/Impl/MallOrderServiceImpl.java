@@ -1,4 +1,4 @@
-package com.example.smartmall.user.service.impl;
+package com.example.smartmall.user.service.Impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -51,10 +51,11 @@ public class MallOrderServiceImpl extends ServiceImpl<MallOrderMapper, MallOrder
     @Override
     @Transactional(rollbackFor = Exception.class)
     public MallOrder checkout(Long userId, Long addressId, Long couponId) {
-        // 1. 获取购物车商品
+        // 1. 获取购物车中已勾选的商品
         List<CartItem> cartItems = cartItemMapper.selectList(
                 new LambdaQueryWrapper<CartItem>()
-                        .eq(CartItem::getUserId, userId));
+                        .eq(CartItem::getUserId, userId)
+                        .eq(CartItem::getSelected, 1));
         if (cartItems.isEmpty()) {
             throw new BusinessException(ResultCodeEnum.FAIL, "购物车是空的，请先加入商品");
         }
@@ -188,9 +189,10 @@ public class MallOrderServiceImpl extends ServiceImpl<MallOrderMapper, MallOrder
         paymentRecord.setStatus("UNPAID");
         paymentRecordMapper.insert(paymentRecord);
 
-        // 清空购物车
+        // 清空购物车中已结算的商品（仅删除勾选的，保留未勾选的）
         cartItemMapper.delete(new LambdaQueryWrapper<CartItem>()
-                .eq(CartItem::getUserId, userId));
+                .eq(CartItem::getUserId, userId)
+                .eq(CartItem::getSelected, 1));
 
         log.info("订单创建成功: {} userId={} 金额={} 件数={}", orderNo, userId, totalAmount, orderItems.size());
         return order;

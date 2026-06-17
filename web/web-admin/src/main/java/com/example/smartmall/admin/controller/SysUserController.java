@@ -11,6 +11,8 @@ import jakarta.annotation.Resource;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 /**
  * 管理员 - 用户管理控制器
  */
@@ -61,10 +63,21 @@ public class SysUserController {
 
     @Operation(summary = "启用/禁用用户")
     @PutMapping("/{id}/status")
-    public Result<Void> updateStatus(@PathVariable Long id, @RequestParam Integer status) {
+    public Result<Void> updateStatus(
+            @PathVariable Long id,
+            @RequestParam(required = false) Integer status,
+            @RequestBody(required = false) Map<String, Integer> body) {
+        // 优先取查询参数，其次取请求体
+        Integer finalStatus = status;
+        if (finalStatus == null && body != null) {
+            finalStatus = body.get("status");
+        }
+        if (finalStatus == null) {
+            return Result.fail(400, "缺少 status 参数");
+        }
         SysUser user = new SysUser();
         user.setId(id);
-        user.setStatus(status);
+        user.setStatus(finalStatus);
         sysUserService.updateById(user);
         return Result.ok();
     }

@@ -204,8 +204,11 @@ CREATE TABLE after_sale (
     after_sale_no VARCHAR(64)  NOT NULL UNIQUE            COMMENT '售后单号',
     user_id       BIGINT       NOT NULL                   COMMENT '申请用户ID',
     order_id      BIGINT       NOT NULL                   COMMENT '关联订单ID',
+    order_item_id BIGINT                                  COMMENT '订单商品ID',
     type          VARCHAR(32)  NOT NULL                   COMMENT '售后类型：RETURN_REFUND 退货退款 / REFUND_ONLY 仅退款',
     reason        VARCHAR(500)                            COMMENT '申请原因',
+    description   TEXT                                    COMMENT '问题描述',
+    image_urls    TEXT                                    COMMENT '凭证图片JSON数组',
     refund_amount DECIMAL(10,2) NOT NULL                  COMMENT '退款金额',
     status        VARCHAR(32)  NOT NULL DEFAULT 'PENDING_REVIEW'
                                COMMENT '状态：PENDING_REVIEW 待审核 / APPROVED 已通过 / REJECTED 已驳回 / CANCELLED 已取消 / COMPLETED 已完成',
@@ -216,7 +219,8 @@ CREATE TABLE after_sale (
     updated_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_after_sale_user_id (user_id),
     INDEX idx_after_sale_order_id (order_id),
-    INDEX idx_after_sale_status (status)
+    INDEX idx_after_sale_status (status),
+    UNIQUE KEY uk_order_item (order_id, order_item_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后申请表';
 
 -- 商品评价

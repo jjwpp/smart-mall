@@ -6,8 +6,11 @@
         <result property="afterSaleNo" column="after_sale_no"/>
         <result property="userId" column="user_id"/>
         <result property="orderId" column="order_id"/>
+        <result property="orderItemId" column="order_item_id"/>
         <result property="type" column="type"/>
         <result property="reason" column="reason"/>
+        <result property="description" column="description"/>
+        <result property="imageUrls" column="image_urls"/>
         <result property="refundAmount" column="refund_amount"/>
         <result property="status" column="status"/>
         <result property="rejectReason" column="reject_reason"/>
@@ -17,6 +20,7 @@
         <result property="updatedAt" column="updated_at"/>
     </resultMap>
     <sql id="Base_Column_List">
-        id, after_sale_no, user_id, order_id, type, reason, refund_amount, status, reject_reason, reviewed_by, reviewed_at, created_at, updated_at
+        id
+        , after_sale_no, user_id, order_id, order_item_id, type, reason, description, image_urls, refund_amount, status, reject_reason, reviewed_by, reviewed_at, created_at, updated_at
     </sql>
 </mapper>

@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.math.BigDecimal;
+import java.util.Map;
 
 /**
  * 管理员 - 商品管理控制器
@@ -102,10 +103,21 @@ public class ProductController {
 
     @Operation(summary = "商品上架/下架")
     @PutMapping("/{id}/status")
-    public Result<Void> updateStatus(@PathVariable Long id, @RequestParam Integer status) {
+    public Result<Void> updateStatus(
+            @PathVariable Long id,
+            @RequestParam(required = false) Integer status,
+            @RequestBody(required = false) Map<String, Integer> body) {
+        // 优先取查询参数，其次取请求体
+        Integer finalStatus = status;
+        if (finalStatus == null && body != null) {
+            finalStatus = body.get("status");
+        }
+        if (finalStatus == null) {
+            return Result.fail(400, "缺少 status 参数");
+        }
         Product product = new Product();
         product.setId(id);
-        product.setStatus(status);
+        product.setStatus(finalStatus);
         productService.updateById(product);
         return Result.ok();
     }

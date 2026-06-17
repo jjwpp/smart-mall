@@ -1,4 +1,4 @@
-package com.example.smartmall.user.service.impl;
+package com.example.smartmall.user.service.Impl;
 
 import com.alipay.api.AlipayApiException;
 import com.alipay.api.AlipayClient;
@@ -212,12 +212,24 @@ public class AlipayServiceImpl implements AlipayService {
             throw new BusinessException(ResultCodeEnum.PAYMENT_ORDER_NOT_FOUND);
         }
 
-        // 如果本地状态是 UNPAID，尝试向支付宝查询最新状态
-        if ("UNPAID".equals(record.getStatus())) {
+        // 如果本地状态是 UNPAID 且已有支付宝交易号，才向支付宝查询最新状态
+        // tradeNo 为空说明从未实际提交到支付宝（只创建了本地记录），无需查询
+        if ("UNPAID".equals(record.getStatus()) && record.getTradeNo() == null
+                && record.getQrCode() != null) {
+            // 只有在调用过 precreate（有二维码）或 pagePay 之后才有意义查询支付宝
+        }
+        if ("UNPAID".equals(record.getStatus())
+                && (record.getQrCode() != null || record.getTradeNo() != null)) {
             try {
                 AlipayTradeQueryRequest request = new AlipayTradeQueryRequest();
                 request.setBizContent("{\"out_trade_no\":\"" + record.getPaymentNo() + "\"}");
                 AlipayTradeQueryResponse response = alipayClient.execute(request);
+
+                // 交易不存在（从未提交到支付宝）属于正常情况，直接返回本地状态
+                if (!response.isSuccess() && "ACQ.TRADE_NOT_EXIST".equals(response.getSubCode())) {
+                    log.debug("支付宝交易不存在（未提交）: paymentNo={}", record.getPaymentNo());
+                    return record;
+                }
 
                 if (response.isSuccess() && "TRADE_SUCCESS".equals(response.getTradeStatus())) {
                     // 支付宝已支付但本地未更新，补充更新

@@ -27,11 +27,20 @@ public class AfterSale {
     /** 关联订单ID */
     private Long orderId;
 
+    /** 订单商品ID */
+    private Long orderItemId;
+
     /** 售后类型：RETURN_REFUND退货退款，REFUND_ONLY仅退款 */
     private String type;
 
     /** 申请原因 */
     private String reason;
+
+    /** 问题描述 */
+    private String description;
+
+    /** 凭证图片JSON数组 */
+    private String imageUrls;
 
     /** 退款金额 */
     private BigDecimal refundAmount;

@@ -18,8 +18,8 @@ public class AlipayConfig {
 
     private static final Logger log = LoggerFactory.getLogger(AlipayConfig.class);
 
-    private static final String RSA_PRIVATE_KEY_HEADER = "-----BEGIN RSA PRIVATE KEY-----";
-    private static final String RSA_PRIVATE_KEY_FOOTER = "-----END RSA PRIVATE KEY-----";
+    private static final String RSA_PRIVATE_KEY_HEADER = "-----BEGIN PRIVATE KEY-----";
+    private static final String RSA_PRIVATE_KEY_FOOTER = "-----END PRIVATE KEY-----";
     private static final String RSA_PUBLIC_KEY_HEADER = "-----BEGIN PUBLIC KEY-----";
     private static final String RSA_PUBLIC_KEY_FOOTER = "-----END PUBLIC KEY-----";
 

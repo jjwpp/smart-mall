@@ -11,6 +11,8 @@ import jakarta.annotation.Resource;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 /**
  * 管理员 - 订单管理控制器
  */
@@ -44,10 +46,21 @@ public class MallOrderController {
 
     @Operation(summary = "更新订单状态")
     @PutMapping("/{id}/status")
-    public Result<Void> updateStatus(@PathVariable Long id, @RequestParam String status) {
+    public Result<Void> updateStatus(
+            @PathVariable Long id,
+            @RequestParam(required = false) String status,
+            @RequestBody(required = false) Map<String, String> body) {
+        // 优先取查询参数，其次取请求体
+        String finalStatus = status;
+        if (!StringUtils.hasText(finalStatus) && body != null) {
+            finalStatus = body.get("status");
+        }
+        if (!StringUtils.hasText(finalStatus)) {
+            return Result.fail(400, "缺少 status 参数");
+        }
         MallOrder order = new MallOrder();
         order.setId(id);
-        order.setStatus(status);
+        order.setStatus(finalStatus);
         mallOrderService.updateById(order);
         return Result.ok();
     }
