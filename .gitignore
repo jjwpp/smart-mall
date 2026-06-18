@@ -1,0 +1,17 @@
+# IDEA
+.idea/
+*.iml
+
+# Maven
+target/
+
+# Logs
+logs/
+*.log
+
+# Node
+node_modules/
+dist/
+
+# OS
+.DS_Store
