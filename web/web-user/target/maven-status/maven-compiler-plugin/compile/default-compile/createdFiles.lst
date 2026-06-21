@@ -8,6 +8,7 @@ com\example\smartmall\user\service\PaymentRecordService.class
 com\example\smartmall\user\controller\AfterSaleController.class
 com\example\smartmall\user\mapper\ProductMapper.class
 com\example\smartmall\user\controller\PayController.class
+com\example\smartmall\user\service\UserFavoriteService.class
 com\example\smartmall\user\service\UserAddressService.class
 com\example\smartmall\user\service\Impl\MallOrderServiceImpl.class
 com\example\smartmall\user\service\MallOrderService.class
@@ -15,12 +16,14 @@ com\example\smartmall\user\controller\MallOrderController.class
 com\example\smartmall\user\service\Impl\AlipayServiceImpl.class
 com\example\smartmall\user\service\CartItemService.class
 com\example\smartmall\user\service\Impl\ProductSkuServiceImpl.class
+com\example\smartmall\user\controller\ProfileController.class
 com\example\smartmall\user\service\AlipayService.class
 com\example\smartmall\user\service\ProductReviewService.class
 com\example\smartmall\user\mapper\ProductCategoryMapper.class
 com\example\smartmall\user\service\Impl\ProductServiceImpl.class
 com\example\smartmall\user\controller\UserAddressController.class
 com\example\smartmall\user\mapper\UserCouponMapper.class
+com\example\smartmall\user\controller\FavoriteController.class
 com\example\smartmall\user\service\OrderItemService.class
 com\example\smartmall\user\mapper\PaymentRecordMapper.class
 com\example\smartmall\user\service\Impl\UserAddressServiceImpl.class
@@ -38,9 +41,12 @@ com\example\smartmall\user\service\FileService.class
 com\example\smartmall\user\mapper\CouponInfoMapper.class
 com\example\smartmall\user\controller\ProductController.class
 com\example\smartmall\user\mapper\ProductReviewMapper.class
+com\example\smartmall\user\service\Impl\UserFavoriteServiceImpl.class
 com\example\smartmall\user\service\UserCouponService.class
 com\example\smartmall\user\mapper\MallOrderMapper.class
+com\example\smartmall\user\mapper\SysUserMapper.class
 com\example\smartmall\user\service\ProductSkuService.class
+com\example\smartmall\user\mapper\UserFavoriteMapper.class
 com\example\smartmall\user\UserWebApplication.class
 com\example\smartmall\user\controller\CouponController.class
 com\example\smartmall\user\mapper\AfterSaleMapper.class

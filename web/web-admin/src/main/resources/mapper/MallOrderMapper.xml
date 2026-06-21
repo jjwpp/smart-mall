@@ -15,4 +15,36 @@
     <sql id="Base_Column_List">
         id, order_no, user_id, address_id, total_amount, pay_amount, status, created_at, updated_at
     </sql>
+
+    <!-- 月度销售额统计（本年） -->
+    <select id="selectMonthlySales" resultType="java.util.HashMap">
+        SELECT MONTH(created_at) AS month, COALESCE(SUM(pay_amount), 0) AS amount
+        FROM mall_order
+        WHERE YEAR(created_at) = YEAR(NOW()) AND status NOT IN ('CANCELLED', 'PENDING_PAYMENT')
+        GROUP BY MONTH(created_at)
+        ORDER BY month
+    </select>
+
+    <!-- 今日销售额 -->
+    <select id="selectTodaySales" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(pay_amount), 0)
+        FROM mall_order
+        WHERE DATE(created_at) = CURDATE() AND status NOT IN ('CANCELLED', 'PENDING_PAYMENT')
+    </select>
+
+    <!-- 近7天每日订单量 -->
+    <select id="selectLast7DaysOrders" resultType="java.util.HashMap">
+        SELECT DATE(created_at) AS date, COUNT(*) AS count
+        FROM mall_order
+        WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+        GROUP BY DATE(created_at)
+        ORDER BY date
+    </select>
+
+    <!-- 订单状态分布 -->
+    <select id="selectStatusDistribution" resultType="java.util.HashMap">
+        SELECT status, COUNT(*) AS count
+        FROM mall_order
+        GROUP BY status
+    </select>
 </mapper>

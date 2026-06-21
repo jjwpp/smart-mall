@@ -18,4 +18,13 @@
     <sql id="Base_Column_List">
         id, category_id, name, subtitle, description, cover_url, price, stock, sales, status, created_at, updated_at
     </sql>
+
+    <!-- 热销商品 Top 5 -->
+    <select id="selectHotProducts" resultType="java.util.HashMap">
+        SELECT name, sales
+        FROM product
+        WHERE status = 1
+        ORDER BY sales DESC
+        LIMIT 5
+    </select>
 </mapper>

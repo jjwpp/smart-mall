@@ -49,6 +49,16 @@ public class ProductController {
         return Result.ok(productService.page(new Page<>(pageNum, pageSize), wrapper));
     }
 
+    @Operation(summary = "查询热销商品 Top 8")
+    @GetMapping("/hot")
+    public Result<List<Product>> hotProducts() {
+        LambdaQueryWrapper<Product> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Product::getStatus, 1)
+                .orderByDesc(Product::getSales)
+                .last("LIMIT 8");
+        return Result.ok(productService.list(wrapper));
+    }
+
     @Operation(summary = "查询商品详情")
     @GetMapping("/{id}")
     public Result<Product> getById(@PathVariable Long id) {

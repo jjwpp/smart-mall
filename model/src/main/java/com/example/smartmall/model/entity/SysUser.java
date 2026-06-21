@@ -32,6 +32,9 @@ public class SysUser {
     /** 邮箱 */
     private String email;
 
+    /** 头像URL */
+    private String avatar;
+
     /** 状态：1启用，0禁用 */
     private Integer status;
 

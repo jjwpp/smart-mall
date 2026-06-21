@@ -16,6 +16,7 @@ com\example\smartmall\admin\controller\AuthController.class
 com\example\smartmall\admin\mapper\SysRoleMapper.class
 com\example\smartmall\admin\service\AuthService.class
 com\example\smartmall\admin\mapper\CouponInfoMapper.class
+com\example\smartmall\admin\controller\DashboardController.class
 com\example\smartmall\admin\service\impl\PaymentRecordServiceImpl.class
 com\example\smartmall\admin\service\impl\SysUserRoleServiceImpl.class
 com\example\smartmall\admin\service\ProductService.class

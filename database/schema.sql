@@ -13,6 +13,7 @@ USE smart_mall;
 -- ==================== 清理旧表（按依赖顺序） ====================
 DROP TABLE IF EXISTS ai_message;
 DROP TABLE IF EXISTS ai_session;
+DROP TABLE IF EXISTS user_favorite;
 DROP TABLE IF EXISTS product_review;
 DROP TABLE IF EXISTS after_sale;
 DROP TABLE IF EXISTS payment_record;
@@ -222,6 +223,15 @@ CREATE TABLE after_sale (
     INDEX idx_after_sale_status (status),
     UNIQUE KEY uk_order_item (order_id, order_item_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='售后申请表';
+
+-- 用户收藏
+CREATE TABLE user_favorite (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    product_id BIGINT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uk_user_product (user_id, product_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户收藏表';
 
 -- 商品评价
 CREATE TABLE product_review (
