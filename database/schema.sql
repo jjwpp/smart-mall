@@ -39,6 +39,7 @@ CREATE TABLE sys_user (
     nickname    VARCHAR(64)  NOT NULL             COMMENT '昵称',
     phone       VARCHAR(32)  UNIQUE              COMMENT '手机号',
     email       VARCHAR(128) UNIQUE              COMMENT '邮箱（验证码登录唯一标识）',
+    avatar      VARCHAR(500)                      COMMENT '头像URL',
     status      TINYINT      NOT NULL DEFAULT 1  COMMENT '状态：1启用，0禁用',
     created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

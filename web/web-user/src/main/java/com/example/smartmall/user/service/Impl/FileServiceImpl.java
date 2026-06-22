@@ -1,4 +1,4 @@
-package com.example.smartmall.user.service.Impl;
+package com.example.smartmall.user.service.impl;
 
 import com.example.smartmall.common.minio.MinioProperties;
 import com.example.smartmall.user.service.FileService;
@@ -60,7 +60,8 @@ public class FileServiceImpl implements FileService {
         }
         minioClient.putObject(putObjectArgsBuilder.build());
 
-        return minioProperties.getEndpoint() + "/" + minioProperties.getBucketName() + "/" + filename;
+        // 返回 Nginx 代理路径（浏览器可直接访问，不依赖容器内部地址）
+        return "/" + minioProperties.getBucketName() + "/" + filename;
     }
 
     // 创建 bucket 的策略配置

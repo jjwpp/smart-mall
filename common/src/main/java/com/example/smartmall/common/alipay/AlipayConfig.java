@@ -25,10 +25,12 @@ public class AlipayConfig {
 
     @Bean
     public AlipayClient alipayClient(AlipayProperties props) {
-        String privateKey = formatPrivateKey(props.getPrivateKey());
-        String alipayPublicKey = formatPublicKey(props.getAlipayPublicKey());
+        // 直接使用原始密钥（SDK 内部会自行添加 PEM 头）
+        String privateKey = props.getPrivateKey();
+        String alipayPublicKey = props.getAlipayPublicKey();
 
-        log.info("Alipay client init: gateway={} appId={}", props.getGatewayUrl(), props.getAppId());
+        log.info("Alipay client init: gateway={} appId={} keyLen={}",
+                props.getGatewayUrl(), props.getAppId(), privateKey != null ? privateKey.length() : 0);
 
         return new DefaultAlipayClient(
                 props.getGatewayUrl(),
@@ -74,7 +76,7 @@ public class AlipayConfig {
             int end = Math.min(i + 64, body.length());
             sb.append(body, i, end).append("\n");
         }
-        sb.append(footer);
+        sb.append("\n").append(footer).append("\n");
         return sb.toString();
     }
 }

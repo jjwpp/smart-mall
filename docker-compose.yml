@@ -1,0 +1,117 @@
+# ============================================================
+# Smart Mall - Docker Compose 编排
+# 启动: docker compose up -d
+# 停止: docker compose down
+# ============================================================
+
+services:
+  # ==================== 基础设施 ====================
+  mysql:
+    image: mysql:8.0
+    container_name: mall-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-Root@123456}
+      MYSQL_DATABASE: smart_mall
+      TZ: Asia/Shanghai
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - mall-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: mall-redis
+    restart: always
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - mall-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    container_name: mall-minio
+    restart: always
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    volumes:
+      - minio_data:/data
+    networks:
+      - mall-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # ==================== 后端服务 ====================
+  admin-backend:
+    image: ghcr.io/${GITHUB_REPOSITORY:-smartmall}/admin-backend:latest
+    container_name: mall-admin
+    restart: always
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      JAVA_OPTS: "-Xms256m -Xmx512m"
+      TZ: Asia/Shanghai
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - mall-net
+
+  user-backend:
+    image: ghcr.io/${GITHUB_REPOSITORY:-smartmall}/user-backend:latest
+    container_name: mall-user
+    restart: always
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      JAVA_OPTS: "-Xms256m -Xmx512m"
+      TZ: Asia/Shanghai
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    networks:
+      - mall-net
+
+  # ==================== 前端入口 ====================
+  nginx:
+    image: ghcr.io/${GITHUB_REPOSITORY:-smartmall}/frontend:latest
+    container_name: mall-nginx
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - admin-backend
+      - user-backend
+    networks:
+      - mall-net
+
+# ==================== 网络 ====================
+networks:
+  mall-net:
+    driver: bridge
+
+# ==================== 数据卷 ====================
+volumes:
+  mysql_data:
+  redis_data:
+  minio_data:

@@ -28,4 +28,9 @@ public interface AlipayService {
      * 查询订单支付状态
      */
     PaymentRecord queryStatus(Long orderId);
+
+    /**
+     * 根据支付单号查询支付宝状态并补偿更新订单
+     */
+    PaymentRecord queryStatusByPaymentNo(String paymentNo);
 }

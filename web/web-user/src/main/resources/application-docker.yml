@@ -1,0 +1,27 @@
+# ============================================================
+# Docker 环境配置 - 所有服务通过 service name 通信
+# 激活: SPRING_PROFILES_ACTIVE=docker
+# ============================================================
+
+server:
+  port: 8202
+
+spring:
+  datasource:
+    url: jdbc:mysql://mysql:3306/smart_mall?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2B8
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_ROOT_PASSWORD:Root@123456}
+
+minio:
+  endpoint: http://minio:9000
+  access-key: ${MINIO_ROOT_USER:minioadmin}
+  secret-key: ${MINIO_ROOT_PASSWORD:minioadmin}
+  bucket-name: smart-mall
+
+alipay:
+  app-id: ${ALIPAY_APP_ID}
+  gateway-url: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+  private-key: ${ALIPAY_PRIVATE_KEY}
+  alipay-public-key: ${ALIPAY_PUBLIC_KEY}
+  notify-url: ${ALIPAY_NOTIFY_URL}
+  return-url: ${ALIPAY_RETURN_URL}

@@ -1,4 +1,4 @@
-package com.example.smartmall.user.service.Impl;
+package com.example.smartmall.user.service.impl;
 
 import com.alipay.api.AlipayApiException;
 import com.alipay.api.AlipayClient;
@@ -279,6 +279,54 @@ public class AlipayServiceImpl implements AlipayService {
             record.setStatus("UNPAID");
             paymentRecordMapper.insert(record);
         }
+        return record;
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public PaymentRecord queryStatusByPaymentNo(String paymentNo) {
+        // 查找支付记录
+        PaymentRecord record = paymentRecordMapper.selectOne(
+                new LambdaQueryWrapper<PaymentRecord>()
+                        .eq(PaymentRecord::getPaymentNo, paymentNo)
+        );
+        if (record == null) {
+            log.warn("未找到支付记录: paymentNo={}", paymentNo);
+            return null;
+        }
+
+        // 已支付，直接返回
+        if ("PAID".equals(record.getStatus())) {
+            return record;
+        }
+
+        // 向支付宝查询最新状态
+        try {
+            AlipayTradeQueryRequest request = new AlipayTradeQueryRequest();
+            request.setBizContent("{\"out_trade_no\":\"" + paymentNo + "\"}");
+            AlipayTradeQueryResponse response = alipayClient.execute(request);
+
+            if (response.isSuccess() && "TRADE_SUCCESS".equals(response.getTradeStatus())) {
+                // 更新支付记录
+                record.setTradeNo(response.getTradeNo());
+                record.setStatus("PAID");
+                record.setPaidAt(LocalDateTime.now());
+                paymentRecordMapper.updateById(record);
+
+                // 更新订单状态
+                MallOrder order = mallOrderMapper.selectById(record.getOrderId());
+                if (order != null && "PENDING_PAYMENT".equals(order.getStatus())) {
+                    MallOrder orderUpdate = new MallOrder();
+                    orderUpdate.setId(order.getId());
+                    orderUpdate.setStatus("PAID");
+                    mallOrderMapper.updateById(orderUpdate);
+                }
+                log.info("补偿更新订单状态成功: paymentNo={} orderId={}", paymentNo, record.getOrderId());
+            }
+        } catch (AlipayApiException e) {
+            log.warn("查询支付宝订单状态失败: paymentNo={}", paymentNo, e);
+        }
+
         return record;
     }
 }

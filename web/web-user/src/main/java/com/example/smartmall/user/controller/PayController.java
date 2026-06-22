@@ -66,6 +66,15 @@ public class PayController {
         }
     }
 
+    @Operation(summary = "生成支付宝扫码支付二维码")
+    @PostMapping("/qrcode/{orderId}")
+    public Result<Map<String, String>> qrCode(@PathVariable Long orderId) {
+        String qrCode = alipayService.createQrCode(orderId);
+        Map<String, String> data = new HashMap<>();
+        data.put("qrCode", qrCode);
+        return Result.ok(data);
+    }
+
     @Operation(summary = "查询订单支付状态")
     @GetMapping("/status/{orderId}")
     public Result<PaymentRecord> status(@PathVariable Long orderId) {
@@ -75,12 +84,26 @@ public class PayController {
 
     /**
      * 支付同步跳转页面（支付宝支付完成后跳回）
+     * 由于沙箱环境 notify-url 不可达，在此主动查询支付宝补偿更新订单状态
      */
     @Operation(summary = "支付完成同步跳转页面")
     @GetMapping("/success")
     public void success(@RequestParam(required = false) String out_trade_no,
                         @RequestParam(required = false) String trade_no,
                         HttpServletResponse response) throws IOException {
+        // 主动查询支付宝，补偿更新订单状态（沙箱 notify 不可达时的兜底）
+        String paymentStatus = "未知";
+        if (out_trade_no != null && !out_trade_no.isEmpty()) {
+            try {
+                PaymentRecord record = alipayService.queryStatusByPaymentNo(out_trade_no);
+                if (record != null && "PAID".equals(record.getStatus())) {
+                    paymentStatus = "已支付";
+                }
+            } catch (Exception e) {
+                // 查询失败不影响跳转
+            }
+        }
+
         response.setContentType("text/html;charset=UTF-8");
         PrintWriter out = response.getWriter();
         out.println("<!DOCTYPE html>");
@@ -88,6 +111,7 @@ public class PayController {
         out.println("<style>body{font-family:sans-serif;text-align:center;padding-top:80px}h1{color:#52c41a}p{color:#666}a{color:#1677ff}</style>");
         out.println("</head><body>");
         out.println("<h1>✅ 支付完成</h1>");
+        out.println("<p>支付状态：" + paymentStatus + "</p>");
         out.println("<p>正在返回订单页面...</p>");
         out.println("<script>setTimeout(function(){window.close();},1500);</script>");
         out.println("</body></html>");

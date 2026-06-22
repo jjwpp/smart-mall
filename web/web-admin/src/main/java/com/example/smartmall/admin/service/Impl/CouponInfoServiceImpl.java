@@ -1,4 +1,4 @@
-package com.example.smartmall.admin.service.Impl;
+package com.example.smartmall.admin.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.example.smartmall.admin.mapper.CouponInfoMapper;

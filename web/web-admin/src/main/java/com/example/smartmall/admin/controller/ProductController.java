@@ -63,10 +63,18 @@ public class ProductController {
         return Result.ok(productService.getById(id));
     }
 
+    @Operation(summary = "新增商品（JSON格式，自动创建默认SKU）")
+    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
+    public Result<Void> save(@RequestBody Product product) throws Exception {
+        productService.save(product);
+        createDefaultSku(product);
+        return Result.ok();
+    }
+
     @Operation(summary = "新增商品（支持上传封面图，自动创建默认SKU）")
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public Result<Void> save(@RequestPart Product product,
-                             @RequestPart(required = false) MultipartFile file) throws Exception {
+    public Result<Void> saveWithImage(@RequestPart Product product,
+                                      @RequestPart(required = false) MultipartFile file) throws Exception {
         // 1. 处理封面图上传
         if (file != null && !file.isEmpty()) {
             String url = fileService.upload(file);
@@ -79,11 +87,20 @@ public class ProductController {
         return Result.ok();
     }
 
+    @Operation(summary = "更新商品（JSON格式）")
+    @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public Result<Void> update(@PathVariable Long id,
+                               @RequestBody Product product) throws Exception {
+        product.setId(id);
+        productService.updateById(product);
+        return Result.ok();
+    }
+
     @Operation(summary = "更新商品（支持上传封面图）")
     @PutMapping(value = "/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public Result<Void> update(@PathVariable Long id,
-                               @RequestPart Product product,
-                               @RequestPart(required = false) MultipartFile file) throws Exception {
+    public Result<Void> updateWithImage(@PathVariable Long id,
+                                        @RequestPart Product product,
+                                        @RequestPart(required = false) MultipartFile file) throws Exception {
         // 处理封面图：有新文件则上传替换，无新文件则保留原 URL
         if (file != null && !file.isEmpty()) {
             // 用户明确选择了新封面 → 上传失败必须报错，不静默忽略
