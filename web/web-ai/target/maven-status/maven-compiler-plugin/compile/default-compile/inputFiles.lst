@@ -1,8 +1,9 @@
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\AiApplication.java
+D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\aiService\AiAssistantService.java
+D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\config\AiConfig.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\config\AiWebConfig.java
-D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\config\AsyncConfig.java
-D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\config\DeepSeekConfig.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\config\Knife4jConfiguration.java
+D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\config\RagConfig.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\controller\AiChatController.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\dto\ChatRequest.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\dto\SessionResponse.java
@@ -20,8 +21,11 @@ D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\mapper\ProductSkuRagMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\mapper\UserAddressRagMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\service\AiMessageService.java
-D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\service\AiService.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\service\AiSessionService.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\service\impl\AiMessageServiceImpl.java
-D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\service\impl\AiServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\service\impl\AiSessionServiceImpl.java
+D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\tools\CartTool.java
+D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\tools\OrderTool.java
+D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\tools\PaymentTool.java
+D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\tools\ProductTool.java
+D:\Web-code\smartmall\smart-mall\web\web-ai\src\main\java\com\example\smartmall\ai\tools\UserContext.java

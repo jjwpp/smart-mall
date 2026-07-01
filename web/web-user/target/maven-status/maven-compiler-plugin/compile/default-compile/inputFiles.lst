@@ -1,3 +1,4 @@
+D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\aspect\UserBehaviorAspect.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\controller\AfterSaleController.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\controller\CartItemController.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\controller\CouponController.java
@@ -9,6 +10,7 @@ D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmal
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\controller\ProductController.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\controller\ProductReviewController.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\controller\ProfileController.java
+D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\controller\RecommendController.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\controller\UserAddressController.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\mapper\AfterSaleMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\mapper\CartItemMapper.java
@@ -22,6 +24,7 @@ D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmal
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\mapper\ProductSkuMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\mapper\SysUserMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\mapper\UserAddressMapper.java
+D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\mapper\UserBehaviorMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\mapper\UserCouponMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\mapper\UserFavoriteMapper.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\AfterSaleService.java
@@ -39,7 +42,9 @@ D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmal
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\impl\ProductReviewServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\impl\ProductServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\impl\ProductSkuServiceImpl.java
+D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\impl\RecommendServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\impl\UserAddressServiceImpl.java
+D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\impl\UserBehaviorServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\impl\UserCouponServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\impl\UserFavoriteServiceImpl.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\MallOrderService.java
@@ -49,7 +54,9 @@ D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmal
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\ProductReviewService.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\ProductService.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\ProductSkuService.java
+D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\RecommendService.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\UserAddressService.java
+D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\UserBehaviorService.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\UserCouponService.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\service\UserFavoriteService.java
 D:\Web-code\smartmall\smart-mall\web\web-user\src\main\java\com\example\smartmall\user\UserWebApplication.java

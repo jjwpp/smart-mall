@@ -15,6 +15,10 @@ spring:
       maximum-pool-size: 12
       minimum-idle: 10
       pool-name: AiWebHikariPool
+  data:
+    redis:
+      host: 192.168.10.101
+      port: 6379
 
 mybatis-plus:
   configuration:
@@ -27,13 +31,39 @@ smart-mall:
     access-token-expire-minutes: 120
     secret: smart-mall-jwt-secret-key-2026-min-length-32-bytes!!
 
-# DeepSeek AI 配置
-deepseek:
-  api-key: sk-3f78e964227c4b6d95956477650a5020
-  base-url: https://api.deepseek.com
-  model: deepseek-v4-flash
-  max-tokens: 4096
-  temperature: 0.7
+# LangChain4j OpenAI 配置 (DeepSeek 兼容 OpenAI 协议)
+langchain4j:
+  open-ai:
+    chat-model:
+      base-url: https://api.deepseek.com/v1
+      api-key: sk-3f78e964227c4b6d95956477650a5020
+      model-name: deepseek-chat
+      temperature: 0.7
+      max-tokens: 4096
+      log-requests: true
+      log-responses: true
+    streaming-chat-model:
+      base-url: https://api.deepseek.com/v1
+      api-key: sk-3f78e964227c4b6d95956477650a5020
+      model-name: deepseek-chat
+      temperature: 0.7
+      max-tokens: 4096
+      log-requests: true
+      log-responses: true
+  ollama:
+    embedding-model:
+      base-url: http://localhost:11434
+      model-name: bge-m3
+      log-requests: true
+      log-responses: true
+  community:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+logging:
+  level:
+    dev.langchain4j: debug
 
 # MinIO 配置
 minio:
@@ -47,7 +77,7 @@ minio:
 alipay:
   app-id: 9021000164679854
   gateway-url: https://openapi-sandbox.dl.alipaydev.com/gateway.do
-  private-key: MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCqbXbXNx2nQE0L+vpd62LSRevHb81ivzkymJyWVUMAAH+Z+KcqYmCv8WHJi9MkcabSBoxs2M9i2mZUBW3uWWeT9vVnQhumj15rX3f7VnRLxbJ4KvbyeDMcw4nqY7MuKDbLGMUmjY8vEhlooc4FRVTcaT3RQHbU9LnIYHiQ4hK6QOZTBr2ylqoRqfN7YMF6CirS5hupvUqG5d1YJ4+K1jEPPesAH0LrMGoRWuy94GAyIGbF9l0A6Tw3ZoFxGudF6drVEIVjT0ZjcQMugUDVPd0xgFWp70MsB75bodUGMiRPEjWRMCfSL4/jTRfuqSU1hB4FrFukVDJK4xjp5GujOPBRAgMBAAECggEBAIRp7kbCjOiQvgwL4RCtvScQqmNXC2WomyEjj64B6r+Ko5mWpxL4QpUQ32A/ojoTj4BpFBvRzDfK5mxrl4Dzt9UvsHWc2GztwXd9QnRmNI9WuBZDk4DKQTQc/P++nM3E8uWThkIxBEmXL2SrKq3Ps2JY5m25P1qwFdSIl8RB0jkgxO7p3Nrdb/fEhPFQRtPr8x0Bki7cY6wVAtIuhbw1MUkEf6waicx3gSX+tugTD9VJ/NmD9wNxKL71toib8KOsy7h3/h/DT9IgxpE9G3B0alzQlbMBI9mexqfX07SEzLhV1uVIt3a98FE+0kygPPDE8a7oV9iDvDujP2Dj4z0rQj0CgYEA1QxOoJmKRDCj0I6mzaTyG+cBU74OVaz25Ek+xNSn7DaAEXO/33lnOD9Oi6S3OIQHL1itfLUycyQkLI9or4e7Ni0OFARAfrzUAg5VlJxndGJCWmoZOpfzsKRGxX2YyoMh2rUdnXUpDrOHflqGO8JlTQ8JJledUD9KVk/SOVNO7bcCgYEAzMl1LrdFNKCu9FMlu7k1AICm1Ho2ekGQVsgaoXtRa1yqrl+UqpW7T3ISgifgbmvr06L+0SpqVwdZ+U6zuYrNlBgUwBg3fYq6LllKbFGIp1ECc8C1i8J0aTmxkVWRAPaiqtpilge1zSmkfZAKjOWN0r+8cBplM3H3VYmelNPbEjcCgYAmzuEbvBxFo56ThQi5eQxpLME/IeW2kZU/rF/0ttAH5T2a8DzJVnII+u8x3MVLVDGC3GJtzwvrkW/NdioZn13o1ng0CTo+W+M6pKXONldaCfQQSDdkRv2q9aG2o9RLP2vRTSCh6A+cj/NkftTo2dZeHRkLlPYhAgZmho/CxXwhLQKBgFsGKKntGDu+OEWtN5ZrSh3BEWZcNB6/SbLpGr0wHQ6Fj/AV1/TCvREg+Q0VQHKUUawuROkf20h3ogxoaQZNpfbvhTmlCfUpVnwHgEcJLp6AKYDd5VQLyMaEuGKLD/rHpaIfk7ZwEuTwX4bYIXhjCFjmlJGXiegF/hPtKampSTSdAoGBALhgl2SveISKVTZHGlu+0LPzlgS66n6zWHqQsFFhMpaAHkBLoR+HFIIjH7UFmhDYT8hPtY9z36A7zUA4zgxyl9r7R57u7xP956aEbRvjmwOY6fYl/2uh/irBNqInbwmmPqS87s5QcFuzz7Wb0oBOCCY4P8EUxLzXAA2g0yoUaSsI
+  private-key: MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQCMR2Se0KBu/55qQd+cvkQbL8SNlVSReDEhZN7rqY+Xc5Cm4wCitan+v/i95DO26v2CX2SpVvbsc/OMCWFv+e95ncUVwkFsnuuX9RbW1BVKjtzMxtJ2eRs/as5yeLbXOhB/k0UpnW/RweSE8zGhvsB1hy/U5/ZQMkYKJ56FTMpN1HW84U7BTXWCYccfiEaXFqhkmbMvfrqxPKjlpESt3FurldjMjY5hYXwAmDKobnXzYmhEYSWP/uRJgsSSwd3IDjSPL91NMMIVAdX9kcMYv9ikdDmLO/4RE5iSIsEV3jEgDh0G96a7MaRq24CgR/bNuu0eliTkHPCskxpLjKCs4E6TAgMBAAECggEAXr65jyqJsW6kqE/loBBCH7qbnqUFgVsUk+F1TuYvPbOoN4+Kllrsfktazaab5yfAIZYcfuNl0z5deG+9h8vfmtyciJ2zYpHTvcajrmWAG+Nx7j07WRli9epFlbtCgwuMqR3m0LytEZdLqSA4nW4gv0CXZc1l57SM6b7oqk+7M+UTUJwPNrWdjs4DpTjLaCG7AaY6J50rQMVDsgyZuuKo2wIyZFWJjxnA8KyvWYlBfKNaZQuPFhGPt6BMxKi5NPUWXbFYKNaGjSzibKzxyhvMx087JP/LrYS7iJYswlXCIBWWdoChe/NNGj7P3cUzn8JvjJhP4sN5c11N8d6zOHSEgQKBgQDJFpYZOIbRdGb4qQGWXkhK7XsZpYfJCRcyFZofuLzDAVKVmSyNqSYTSrfobq22PAJcwcL6HGyGyVIHCfqDtrBKrC9EG2P/HF7j6ioilgd8xLsmrx5GgFw0l7bWjbLlguZ6P7ulkOpzlcvmuZMxo64u42IWz0Rcj+Tp9vlUL+mICQKBgQCyldN4DSqlsdb7I5alqt93TzrBP80Z6/jWCS2/rh+HSChB0jeDQr0k0kxfGkmLoYI+FCRebeCGQX9S82Tz1E2brZCM1BGcmAJmA5W3+VGO463FJtJXwpc6cffAv8S9cf0T7P6DwLak1wcfN/gsowFRpW9kB4BeH8meOKYliRZwuwKBgFC320qGcT+0rPzVwohckkJZb5eM5aOiHYiCOVrQah0Q89iPIt4+bsVBse8ANoS3M++N67lAHaRBPccLj169v6hJ07NQF2S5O7HbNkyp0pmX0tQlaU69icWmvMMFIDGWyPN7j9RXBnWdRLr59QbxACNcLOyhCHzrWeU8uTq8/M4ZAoGAFrWy1JtoBvYcjocyCxM1o6hxok2IuXkmhaFZLfzoiX2FkQk4gfqkruAHUji3jYgWVeqdzVxPpwMBO/0zo0YmMFvb++yj6LPz6iEekuyjkHYnjOCo8vwN2yLPDLXWQPkT48rJetuw3jlx8GhfqN15t3ZAOgoyKsYED5jImBFcxy0CgYADcNhln8BLJzP9mHW8hUJKwNUbpVY9BeTgieKPS+sBC10ulxgDEFizd1JBXIKd4AIMpJyWWo4GsvaGJJf333sBGGdfl7BJ5TxVamCH/wm/Y6l84hHYY8P4cL9A1yrqZBLkpzjh+OQQg3XerWYk8p0Vb1oD1oXA4sg/L+SkxXkJ7Q==
   alipay-public-key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyCKsCf0H78OxNwT+Y8SsqTGzhu5SAjAnVsZBu4Xpn40/OYrqJuUHpg4PP2L/xFS2iJuA80XXOsj4PTmJzFkaJKVryhxvT+gtREwcM5D6byBITcQ+WAyhrHwrnnLDVhsGnrBjJO6AJBu8Wvb6XROdvyd+a/CWyXA87Ql+iq9ac3oFo7Da3NM2UOUzOZD62n6S7QslT8Xub1S24oA+GEsF+6RO+eyyV8mldVL3HQuhVmwa31KsiRzk8Nur6Qut6YMSjYOz7Yl9h+vAoc0XS021ZB1JZxv8wQgtQl7lfcMwhKpVhchOM2/efLT6q+/YlPIXfP6c8b3EAXbMqH+U9olEpwIDAQAB
   notify-url: http://localhost:8202/api/pay/notify
   return-url: http://localhost:5173/pay/success

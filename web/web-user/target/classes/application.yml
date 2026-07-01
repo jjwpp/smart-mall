@@ -15,6 +15,19 @@ spring:
       maximum-pool-size: 12
       minimum-idle: 10
       pool-name: UserWebHikariPool
+  # Redis配置
+  data:
+    redis:
+      host: 192.168.10.101
+      port: 6379
+      password:
+      database: 0
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 2
+          max-wait: 5000ms
 
 mybatis-plus:
   configuration:

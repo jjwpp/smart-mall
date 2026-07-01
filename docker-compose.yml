@@ -39,6 +39,23 @@ services:
       timeout: 3s
       retries: 5
 
+  # Ollama 本地 embedding 模型（用于 RAG 向量检索）
+  ollama:
+    image: ollama/ollama:latest
+    container_name: mall-ollama
+    restart: always
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - mall-net
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
   minio:
     image: minio/minio:latest
     container_name: mall-minio
@@ -115,3 +132,4 @@ volumes:
   mysql_data:
   redis_data:
   minio_data:
+  ollama_data:

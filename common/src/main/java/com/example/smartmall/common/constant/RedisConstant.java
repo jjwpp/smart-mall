@@ -20,4 +20,14 @@ public class RedisConstant {
     public static final Integer EMAIL_CODE_TTL_SEC = 300;  // 5分钟
     // 发送冷却时间（秒）
     public static final Integer EMAIL_COOLDOWN_SEC = 60;   // 60秒
+
+    // ==================== 推荐系统 ====================
+    /** 用户类目偏好得分 Sorted Set 前缀 */
+    public static final String USER_CATEGORY_SCORE_KEY = "user:%d:category_score";
+    /** 推荐结果缓存前缀 */
+    public static final String RECOMMEND_CACHE_KEY = "recommend:user:%d";
+    /** 推荐结果缓存有效期（分钟） */
+    public static final long RECOMMEND_CACHE_TTL_MINUTES = 10;
+    /** 推荐偏好类目取 Top N */
+    public static final int RECOMMEND_TOP_CATEGORIES = 3;
 }

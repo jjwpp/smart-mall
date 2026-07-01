@@ -6,6 +6,7 @@ com\example\smartmall\user\service\PaymentRecordService.class
 com\example\smartmall\user\controller\AfterSaleController.class
 com\example\smartmall\user\mapper\ProductMapper.class
 com\example\smartmall\user\controller\PayController.class
+com\example\smartmall\user\service\UserBehaviorService.class
 com\example\smartmall\user\service\UserFavoriteService.class
 com\example\smartmall\user\service\UserAddressService.class
 com\example\smartmall\user\service\MallOrderService.class
@@ -19,9 +20,11 @@ com\example\smartmall\user\mapper\ProductCategoryMapper.class
 com\example\smartmall\user\controller\UserAddressController.class
 com\example\smartmall\user\mapper\UserCouponMapper.class
 com\example\smartmall\user\controller\FavoriteController.class
+com\example\smartmall\user\service\impl\UserBehaviorServiceImpl.class
 com\example\smartmall\user\service\OrderItemService.class
 com\example\smartmall\user\mapper\PaymentRecordMapper.class
 com\example\smartmall\user\service\AfterSaleService.class
+com\example\smartmall\user\service\RecommendService.class
 com\example\smartmall\user\service\ProductCategoryService.class
 com\example\smartmall\user\mapper\ProductSkuMapper.class
 com\example\smartmall\user\mapper\CartItemMapper.class
@@ -30,16 +33,19 @@ com\example\smartmall\user\controller\FileUploadController.class
 com\example\smartmall\user\service\FileService.class
 com\example\smartmall\user\service\impl\PaymentRecordServiceImpl.class
 com\example\smartmall\user\mapper\CouponInfoMapper.class
+com\example\smartmall\user\controller\RecommendController.class
 com\example\smartmall\user\service\impl\ProductServiceImpl.class
 com\example\smartmall\user\controller\ProductController.class
 com\example\smartmall\user\mapper\ProductReviewMapper.class
 com\example\smartmall\user\service\impl\UserAddressServiceImpl.class
 com\example\smartmall\user\service\impl\ProductCategoryServiceImpl.class
 com\example\smartmall\user\service\impl\CartItemServiceImpl.class
+com\example\smartmall\user\aspect\UserBehaviorAspect.class
 com\example\smartmall\user\service\UserCouponService.class
 com\example\smartmall\user\mapper\MallOrderMapper.class
 com\example\smartmall\user\mapper\SysUserMapper.class
 com\example\smartmall\user\service\impl\UserCouponServiceImpl.class
+com\example\smartmall\user\mapper\UserBehaviorMapper.class
 com\example\smartmall\user\service\ProductSkuService.class
 com\example\smartmall\user\mapper\UserFavoriteMapper.class
 com\example\smartmall\user\UserWebApplication.class
@@ -49,6 +55,7 @@ com\example\smartmall\user\controller\CouponController.class
 com\example\smartmall\user\mapper\AfterSaleMapper.class
 com\example\smartmall\user\service\impl\FileServiceImpl.class
 com\example\smartmall\user\service\impl\ProductReviewServiceImpl.class
+com\example\smartmall\user\service\impl\RecommendServiceImpl.class
 com\example\smartmall\user\controller\CartItemController.class
 com\example\smartmall\user\service\impl\MallOrderServiceImpl.class
 com\example\smartmall\user\service\impl\UserFavoriteServiceImpl.class
